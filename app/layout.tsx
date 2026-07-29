@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Nova Immobilier — La référence immobilière à Tlemcen',
   description:
     'Agence immobilière indépendante à Tlemcen. Achat, vente, location et estimation gratuite — accompagnement complet en Algérie et depuis l’étranger.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nova-immobilier.vercel.app'),
+  metadataBase: SITE_URL,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

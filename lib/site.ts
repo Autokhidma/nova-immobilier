@@ -2,6 +2,43 @@ import type { Bien, BienDeal, BienStatus, BienType, Settings } from './types';
 
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 
+const FALLBACK_SITE_URL = 'https://nova-immobilier.vercel.app';
+
+/**
+ * Canonical origin used for metadataBase and absolute links.
+ *
+ * Resolved at module scope, so it must never throw: a malformed
+ * NEXT_PUBLIC_SITE_URL would otherwise fail the production build during page-data
+ * collection. Candidates are tried in order and the first valid one wins.
+ * Vercel injects VERCEL_PROJECT_PRODUCTION_URL / VERCEL_URL without a protocol.
+ */
+export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): URL {
+  const candidates = [
+    env.NEXT_PUBLIC_SITE_URL,
+    env.VERCEL_PROJECT_PRODUCTION_URL,
+    env.VERCEL_URL,
+    FALLBACK_SITE_URL,
+  ];
+
+  for (const candidate of candidates) {
+    const trimmed = candidate?.trim();
+    if (!trimmed) continue;
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const url = new URL(withProtocol);
+      // Reject placeholders like "https://<your-vercel-url>" that parse but are not real hosts.
+      if (!/^[a-z0-9.-]+$/i.test(url.hostname)) continue;
+      return url;
+    } catch {
+      // Try the next candidate.
+    }
+  }
+
+  return new URL(FALLBACK_SITE_URL);
+}
+
+export const SITE_URL = resolveSiteUrl();
+
 /** Public URL for an object in one of the public storage buckets. */
 export function mediaUrl(path: string | null | undefined, bucket: 'biens' | 'reels' = 'biens') {
   if (!path) return null;
