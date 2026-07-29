@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — Nova Immobilier, Tlemcen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#131007;color:#FAF7F4;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#FAF7F4;text-decoration:none}
+a:hover{color:#D9BC85}
+::selection{background:#D9BC85;color:#131007}
+@media (max-width:760px){[data-mq="desktop"]{display:none!important}[data-mq="mobile"]{display:flex!important}}
+@keyframes nvFade{to{opacity:1}}
+@keyframes nvUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</helmet>
+
+<div data-grain style="position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.055;mix-blend-mode:overlay"></div>
+
+<nav data-nav style="position:fixed;top:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(20px,4vw,48px);border-bottom:1px solid transparent;transition:background .5s ease,padding .5s ease,border-color .5s ease">
+  <a href="Nova%20Immobilier.dc.html" aria-label="Nova Immobilier — accueil"><img src="assets/logo-dark.png" alt="Nova Immobilier" style="height:42px;width:auto;display:block"/></a>
+  <div data-mq="desktop" style="display:flex;gap:32px;font-size:11px;letter-spacing:.24em;font-weight:400">
+    <a href="Nova%20Immobilier.dc.html" style="opacity:.75">ACCUEIL</a>
+    <a href="Nova%20Immobilier.dc.html#biens" style="opacity:.75">BIENS</a>
+    <span aria-current="page" style="color:#D9BC85">À PROPOS</span>
+    <a href="Contact.dc.html" style="opacity:.75">CONTACT</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="https://wa.me/213542765060" target="_blank" rel="noopener" data-mq="desktop" style="display:inline-block;border:1px solid #D9BC85;color:#D9BC85;padding:10px 22px;font-size:11px;letter-spacing:.22em;border-radius:999px">WHATSAPP</a>
+    <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuStr }}" aria-label="Menu" data-mq="mobile" style="display:none;background:none;border:1px solid rgba(250,247,244,.3);color:#FAF7F4;width:42px;height:42px;border-radius:50%;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+      <span style="display:block;width:16px;height:1px;background:currentColor"></span>
+      <span style="display:block;width:16px;height:1px;background:currentColor"></span>
+    </button>
+  </div>
+</nav>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;inset:0;z-index:105;background:rgba(13,10,5,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,8vw,60px)">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <a href="Nova%20Immobilier.dc.html" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,44px);padding:10px 0;border-bottom:1px solid rgba(250,247,244,.1)">Accueil</a>
+      <a href="Nova%20Immobilier.dc.html#biens" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,44px);padding:10px 0;border-bottom:1px solid rgba(250,247,244,.1)">Biens</a>
+      <a href="A%20Propos.dc.html" onClick="{{ toggleMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,44px);padding:10px 0;border-bottom:1px solid rgba(250,247,244,.1);color:#D9BC85">À propos</a>
+      <a href="Contact.dc.html" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,44px);padding:10px 0;border-bottom:1px solid rgba(250,247,244,.1)">Contact</a>
+    </div>
+    <a href="https://wa.me/213542765060" target="_blank" rel="noopener" style="margin-top:34px;align-self:flex-start;background:#D9BC85;color:#131007;padding:15px 32px;font-size:11px;letter-spacing:.22em;border-radius:999px;font-weight:500">ÉCRIRE SUR WHATSAPP</a>
+  </div>
+</sc-if>
+
+<header data-screen-label="A propos — hero" style="position:relative;padding:clamp(150px,20vw,240px) clamp(20px,5vw,72px) clamp(70px,9vw,120px);overflow:hidden">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.22"/>
+    <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,16,7,.7) 0%,#131007 92%)"></span>
+  </div>
+  <div style="position:relative;max-width:1280px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:26px;opacity:0;animation:nvFade .8s ease .2s forwards">
+      <span style="font-size:11px;letter-spacing:.3em;color:#D9BC85">À PROPOS</span>
+      <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+      <span style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">TLEMCEN, ALGÉRIE</span>
+    </div>
+    <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,6.4vw,88px);line-height:1.08;max-width:1000px;opacity:0;animation:nvUp .9s cubic-bezier(.22,1,.36,1) .35s forwards">Une agence indépendante,<br/><span style="color:rgba(250,247,244,.55)">née sur le terrain — et sur vos écrans.</span></h1>
+  </div>
+</header>
+
+<section data-screen-label="Histoire" style="padding:clamp(40px,6vw,80px) clamp(20px,5vw,72px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(36px,6vw,90px)">
+    <div>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.6vw,48px);line-height:1.15;position:sticky;top:120px">La référence immobilière<br/><span style="color:#D9BC85;font-style:italic">à Tlemcen.</span></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:560px">
+      <p style="margin:0;font-size:15px;font-weight:300;line-height:1.85;color:rgba(250,247,244,.78)">Nova Immobilier est une agence immobilière indépendante installée à Kiffane, au cœur de Tlemcen. Achat, vente, location longue durée, location à la nuitée et estimation gratuite : nous accompagnons les habitants de la wilaya comme la diaspora algérienne qui investit depuis l&rsquo;étranger.</p>
+      <p style="margin:0;font-size:15px;font-weight:300;line-height:1.85;color:rgba(250,247,244,.78)">Notre particularité : chaque bien est présenté en vidéo, quartier par quartier. Plus de 55&nbsp;000 personnes suivent nos visites sur Instagram et TikTok, et notre boutique Ouedkniss compte plus de 130 annonces actives.</p>
+      <p style="margin:0;border-left:1px solid rgba(217,188,133,.5);padding-left:24px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.5;color:#D9BC85">« Chaque bien est ancré à un quartier nommé. Jamais une ville vague. »</p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Chiffres" style="background:#0D0A05;border-top:1px solid rgba(250,247,244,.12);border-bottom:1px solid rgba(250,247,244,.12);padding:clamp(50px,7vw,90px) clamp(20px,5vw,72px);margin-top:clamp(50px,7vw,90px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(28px,4vw,48px)">
+    <div style="border-left:1px solid rgba(250,247,244,.16);padding-left:22px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);line-height:1;color:#D9BC85">130+</div>
+      <p style="margin:12px 0 0;font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.6)">BIENS ACTIFS</p>
+    </div>
+    <div style="border-left:1px solid rgba(250,247,244,.16);padding-left:22px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);line-height:1;color:#D9BC85">55K+</div>
+      <p style="margin:12px 0 0;font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.6)">ABONNÉS CUMULÉS</p>
+    </div>
+    <div style="border-left:1px solid rgba(250,247,244,.16);padding-left:22px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);line-height:1;color:#D9BC85">9</div>
+      <p style="margin:12px 0 0;font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.6)">QUARTIERS COUVERTS</p>
+    </div>
+    <div style="border-left:1px solid rgba(250,247,244,.16);padding-left:22px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);line-height:1;color:#D9BC85">h24</div>
+      <p style="margin:12px 0 0;font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.6)">JOIGNABLES — 2 LIGNES</p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Engagements" style="padding:clamp(70px,10vw,140px) clamp(20px,5vw,72px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(32px,5vw,56px)">
+      <span style="font-size:11px;letter-spacing:.3em;color:#D9BC85">NOS ENGAGEMENTS</span>
+      <span style="display:inline-block;flex:1;height:1px;background:rgba(250,247,244,.12)"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(250,247,244,.12);border:1px solid rgba(250,247,244,.12)">
+      <div style="background:#131007;padding:clamp(26px,4vw,44px)">
+        <span style="font-size:10px;letter-spacing:.26em;color:#D9BC85">01</span>
+        <h3 style="margin:14px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:25px">Confiance &amp; transparence</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">« Investissez à Tlemcen en toute confiance » n&rsquo;est pas un slogan : c&rsquo;est la promesse de la maison, de la première visite à la signature.</p>
+      </div>
+      <div style="background:#131007;padding:clamp(26px,4vw,44px)">
+        <span style="font-size:10px;letter-spacing:.26em;color:#D9BC85">02</span>
+        <h3 style="margin:14px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:25px">Maîtrise locale</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">Kiffane, Les Dahlias, Milka… chaque annonce est ancrée à un quartier nommé de Tlemcen — jamais une localisation vague.</p>
+      </div>
+      <div style="background:#131007;padding:clamp(26px,4vw,44px)">
+        <span style="font-size:10px;letter-spacing:.26em;color:#D9BC85">03</span>
+        <h3 style="margin:14px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:25px">Toujours joignables</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">Deux lignes mobiles, WhatsApp et Viber, disponibles h24 — pour Tlemcen comme pour la diaspora, quel que soit le fuseau horaire.</p>
+      </div>
+      <div style="background:#131007;padding:clamp(26px,4vw,44px)">
+        <span style="font-size:10px;letter-spacing:.26em;color:#D9BC85">04</span>
+        <h3 style="margin:14px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:25px">Estimation réaliste</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">L&rsquo;estimation est gratuite et sans complaisance : type, quartier, surface, état — pour vendre ou louer au juste prix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Mot de l'agence" style="position:relative;overflow:hidden;border-top:1px solid rgba(250,247,244,.12)">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.2"/>
+    <span style="position:absolute;inset:0;background:linear-gradient(180deg,#131007 0%,rgba(19,16,7,.45) 50%,#131007 100%)"></span>
+  </div>
+  <div style="position:relative;max-width:900px;margin:0 auto;padding:clamp(90px,13vw,170px) clamp(20px,5vw,72px);text-align:center">
+    <img src="assets/logo-dark.png" alt="" style="width:150px;height:auto;margin:0 auto 30px;display:block"/>
+    <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3.6vw,40px);line-height:1.45">« Que vous soyez à Kiffane ou à des milliers de kilomètres, vous méritez le même accompagnement : des biens réels, des prix justes, un interlocuteur qui répond. »</p>
+    <p style="margin:26px 0 0;font-size:11px;letter-spacing:.3em;color:#D9BC85">L&rsquo;ÉQUIPE NOVA IMMOBILIER</p>
+  </div>
+</section>
+
+<section data-screen-label="CTA" style="border-top:1px solid rgba(250,247,244,.12);padding:clamp(70px,10vw,130px) clamp(20px,5vw,72px);text-align:center">
+  <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,5vw,64px)">Parlons de votre projet.</h2>
+  <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px">
+    <a href="Contact.dc.html" style="display:inline-block;background:#D9BC85;color:#131007;padding:16px 34px;font-size:11px;letter-spacing:.22em;border-radius:999px;font-weight:500;transition:background .3s" style-hover="background:#FAF7F4">NOUS CONTACTER</a>
+    <a href="Nova%20Immobilier.dc.html#biens" style="display:inline-block;border:1px solid rgba(250,247,244,.35);padding:16px 34px;font-size:11px;letter-spacing:.22em;border-radius:999px;transition:border-color .3s,color .3s" style-hover="border-color:#D9BC85;color:#D9BC85">VOIR NOS BIENS</a>
+  </div>
+</section>
+
+<footer style="border-top:1px solid rgba(250,247,244,.12);background:#0D0A05;padding:36px clamp(20px,5vw,72px)">
+  <div style="max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <a href="Nova%20Immobilier.dc.html"><img src="assets/logo-dark.png" alt="Nova Immobilier" style="height:36px;width:auto;display:block"/></a>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.2em">
+      <a href="Nova%20Immobilier.dc.html" style="color:rgba(250,247,244,.55)">ACCUEIL</a>
+      <a href="Contact.dc.html" style="color:rgba(250,247,244,.55)">CONTACT</a>
+    </div>
+    <p style="margin:0;font-size:11px;letter-spacing:.2em;color:rgba(250,247,244,.4)">© 2026 NOVA IMMOBILIER — TLEMCEN</p>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const g = document.querySelector('[data-grain]');
+    if (g) g.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='180' height='180' filter='url(#n)' opacity='0.6'/></svg>") + '")';
+    const nav = document.querySelector('[data-nav]');
+    const onScroll = () => {
+      const sc = window.scrollY > 50;
+      nav.style.background = sc ? 'rgba(13,10,5,.82)' : 'transparent';
+      nav.style.backdropFilter = sc ? 'blur(14px)' : 'none';
+      nav.style.padding = (sc ? '14px' : '26px') + ' clamp(20px,4vw,48px)';
+      nav.style.borderBottomColor = sc ? 'rgba(250,247,244,.1)' : 'transparent';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  state = { menu: false };
+  renderVals() {
+    return {
+      menuOpen: this.state.menu,
+      menuStr: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState((s) => ({ menu: !s.menu }))
+    };
+  }
+}
+</script>
+</body>
+</html>

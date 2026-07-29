@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Admin — Espace Propriétaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#131007;color:#FAF7F4;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FAF7F4;text-decoration:none}
+a:hover{color:#D9BC85}
+button,input,select,textarea{font-family:'Jost',sans-serif}
+:focus-visible{outline:2px solid #D9BC85;outline-offset:2px;border-radius:2px}
+::selection{background:#D9BC85;color:#131007}
+select option{background:#0D0A05;color:#FAF7F4}
+@keyframes nvSk{0%,100%{opacity:.3}50%{opacity:.6}}
+[data-tabbar]{display:none}
+@media (max-width:900px){
+[data-rail]{display:none!important}
+[data-main]{margin-left:0!important;padding-bottom:84px!important}
+[data-tabbar]{display:flex!important}
+[data-thead]{display:none!important}
+[data-row]{grid-template-columns:64px 1fr!important;grid-auto-rows:auto;row-gap:4px;padding:16px!important}
+[data-cell]{grid-column:2}
+[data-mhide]{display:none!important}
+[data-cols]{grid-template-columns:1fr!important}
+[data-kpis]{grid-template-columns:1fr 1fr!important}
+[data-rowact] a,[data-rowact] button{min-height:44px}
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</helmet>
+
+<div data-grain style="position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.045;mix-blend-mode:overlay"></div>
+
+<nav data-rail aria-label="Navigation principale" style="position:fixed;top:0;left:0;bottom:0;width:236px;z-index:80;display:flex;flex-direction:column;background:#0D0A05;border-right:1px solid rgba(250,247,244,.12);padding:28px 0 20px">
+  <div style="padding:0 24px 26px;border-bottom:1px solid rgba(250,247,244,.1)">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.14em;font-weight:500">NOVA<span style="color:#D9BC85;font-weight:300;margin:0 7px">|</span>ADMIN</div>
+    <div style="font-size:9px;letter-spacing:.32em;color:rgba(250,247,244,.5);margin-top:8px">ESPACE PROPRIÉTAIRE</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:18px 12px;overflow-y:auto">
+    <sc-for list="{{ navItems }}" as="it" hint-placeholder-count="8">
+      <button onClick="{{ it.go }}" aria-current="{{ it.cur }}" style="{{ it.style }}">
+        <span>{{ it.label }}</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#D9BC85"></span></sc-if>
+          <sc-if value="{{ it.count }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;letter-spacing:.1em;color:rgba(250,247,244,.5)">{{ it.count }}</span></sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="padding:18px 24px 0;border-top:1px solid rgba(250,247,244,.1);display:flex;flex-direction:column;gap:12px">
+    <div>
+      <div style="font-size:13px">S. Benmansour</div>
+      <div style="font-size:10px;letter-spacing:.24em;color:rgba(250,247,244,.5);margin-top:3px">PROPRIÉTAIRE</div>
+    </div>
+    <button onClick="{{ noop }}" style="align-self:flex-start;background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.75);font-size:10px;letter-spacing:.24em;padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .12s,color .12s" style-hover="border-color:#D9BC85;color:#D9BC85">DÉCONNEXION</button>
+  </div>
+</nav>
+
+<nav data-tabbar aria-label="Navigation mobile" style="position:fixed;left:0;right:0;bottom:0;z-index:80;background:#0D0A05;border-top:1px solid rgba(250,247,244,.14);padding-bottom:env(safe-area-inset-bottom)">
+  <sc-for list="{{ tabItems }}" as="it" hint-placeholder-count="5">
+    <button onClick="{{ it.go }}" aria-current="{{ it.cur }}" style="{{ it.tabStyle }}">{{ it.short }}</button>
+  </sc-for>
+</nav>
+
+<main data-main style="margin-left:236px;min-height:100vh;padding:clamp(20px,3vw,44px)">
+  <div style="max-width:1180px;margin:0 auto">
+
+  <sc-if value="{{ vOverview }}" hint-placeholder-val="{{ true }}">
+    <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">01</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">VUE D&rsquo;ENSEMBLE</span></div>
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Bonjour, votre agence en un coup d&rsquo;œil.</h1>
+      </div>
+      <div role="group" aria-label="Période" style="display:flex;border:1px solid rgba(250,247,244,.18);border-radius:999px;overflow:hidden">
+        <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+          <button onClick="{{ p.go }}" aria-pressed="{{ p.cur }}" style="{{ p.style }}">{{ p.label }}</button>
+        </sc-for>
+      </div>
+    </header>
+    <div data-kpis style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(250,247,244,.12);border:1px solid rgba(250,247,244,.12);margin-bottom:28px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#131007;padding:22px 22px 20px">
+          <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">{{ k.label }}</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.4vw,48px);line-height:1.1;color:#D9BC85;margin-top:10px">{{ k.value }}</div>
+          <div style="{{ k.deltaStyle }}">{{ k.delta }}<span style="color:rgba(250,247,244,.45);letter-spacing:.06em"> vs période préc.</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <div data-cols style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-bottom:28px">
+      <section aria-label="Trafic sur 30 jours" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px">
+          <span style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">TRAFIC — 30 DERNIERS JOURS</span>
+          <span style="font-size:11px;color:rgba(250,247,244,.5)">{{ sparkTotal }} vues</span>
+        </div>
+        <svg viewBox="0 0 560 72" preserveAspectRatio="none" style="width:100%;height:72px;display:block" role="img" aria-label="Courbe des vues quotidiennes sur 30 jours">
+          <polyline points="{{ sparkArea }}" fill="rgba(217,188,133,.1)" stroke="none"></polyline>
+          <polyline points="{{ sparkPts }}" fill="none" stroke="#D9BC85" stroke-width="1.5"></polyline>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em;color:rgba(250,247,244,.4);margin-top:8px"><span>{{ sparkFrom }}</span><span>{{ sparkTo }}</span></div>
+      </section>
+      <section aria-label="À traiter" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:14px">À TRAITER</div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ queue }}" as="q" hint-placeholder-count="5">
+            <button onClick="{{ q.go }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:none;border-top:1px solid rgba(250,247,244,.08);color:#FAF7F4;text-align:left;padding:12px 2px;font-size:13px;font-weight:300;cursor:pointer;transition:color .12s" style-hover="color:#D9BC85">
+              <span>{{ q.label }}</span><span aria-hidden="true" style="color:#D9BC85">&rarr;</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+    <section aria-label="Biens les plus vus" style="border:1px solid rgba(250,247,244,.12);padding:22px;margin-bottom:8px">
+      <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:6px">BIENS LES PLUS VUS</div>
+      <sc-for list="{{ topBiens }}" as="b" hint-placeholder-count="5">
+        <button onClick="{{ b.open }}" style="display:grid;grid-template-columns:36px 44px 1fr auto;align-items:center;gap:14px;width:100%;background:none;border:none;border-top:1px solid rgba(250,247,244,.08);color:#FAF7F4;text-align:left;padding:11px 2px;cursor:pointer;transition:background .12s" style-hover="background:rgba(250,247,244,.03)">
+          <span style="font-size:11px;letter-spacing:.2em;color:#D9BC85">{{ b.rank }}</span>
+          <img src="{{ b.img }}" alt="" style="width:44px;height:34px;object-fit:cover"/>
+          <span style="font-size:13px;font-weight:300">{{ b.titre }} <span style="color:rgba(250,247,244,.5)">— {{ b.quartier }}</span></span>
+          <span style="font-size:12px;color:rgba(250,247,244,.6)">{{ b.vues }} vues</span>
+        </button>
+      </sc-for>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ vBiens }}" hint-placeholder-val="{{ false }}">
+    <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">02</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">BIENS</span></div>
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Votre catalogue.</h1>
+      </div>
+      <button onClick="{{ newBien }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.24em;font-weight:500;padding:13px 26px;border-radius:999px;cursor:pointer;transition:background .12s" style-hover="background:#FAF7F4">NOUVEAU BIEN</button>
+    </header>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Rechercher un bien…" aria-label="Recherche" style="flex:1 1 200px;background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 14px;border-radius:2px"/>
+      <select value="{{ fStatut }}" onChange="{{ setFStatut }}" aria-label="Filtrer par statut" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:12px;padding:11px 12px;border-radius:2px"><option>Tous statuts</option><option>Brouillon</option><option>Publié</option><option>Réservé</option><option>Vendu</option><option>Archivé</option></select>
+      <select value="{{ fType }}" onChange="{{ setFType }}" aria-label="Filtrer par type" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:12px;padding:11px 12px;border-radius:2px"><option>Tous types</option><option>Appartement</option><option>Villa</option><option>Duplex</option><option>Maison</option><option>Terrain</option><option>Local commercial</option></select>
+      <select value="{{ fTrans }}" onChange="{{ setFTrans }}" aria-label="Filtrer par transaction" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:12px;padding:11px 12px;border-radius:2px"><option>Toutes transactions</option><option>Vente</option><option>Location</option><option>Nuitée</option></select>
+      <select value="{{ fQuartier }}" onChange="{{ setFQuartier }}" aria-label="Filtrer par quartier" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:12px;padding:11px 12px;border-radius:2px"><option>Tous quartiers</option><option>Kiffane</option><option>Les Dahlias</option><option>Milka</option><option>Imama</option><option>Mansourah</option><option>Centre-ville</option><option>Chetouane</option></select>
+    </div>
+    <sc-if value="{{ biensLoading }}" hint-placeholder-val="{{ false }}">
+      <div aria-label="Chargement des biens" style="border:1px solid rgba(250,247,244,.12)">
+        <sc-for list="{{ skels }}" as="s" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:64px 1fr .6fr .5fr;gap:16px;align-items:center;padding:14px 18px;border-top:1px solid rgba(250,247,244,.08)">
+            <div style="height:40px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease infinite"></div>
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease infinite"></div>
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease .2s infinite"></div>
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease .4s infinite"></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ biensError }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="border:1px solid rgba(201,139,114,.5);padding:36px;text-align:center">
+        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;color:#C98B72">Impossible de charger vos biens.</p>
+        <p style="margin:10px 0 20px;font-size:13px;font-weight:300;color:rgba(250,247,244,.6)">Vérifiez votre connexion, puis réessayez. Vos données n&rsquo;ont pas été modifiées.</p>
+        <button onClick="{{ retry }}" style="background:none;border:1px solid #D9BC85;color:#D9BC85;font-size:10px;letter-spacing:.24em;padding:11px 24px;border-radius:999px;cursor:pointer">RÉESSAYER</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ biensEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px dashed rgba(250,247,244,.2);padding:48px 36px;text-align:center">
+        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px">Aucun bien pour l&rsquo;instant.</p>
+        <p style="margin:10px 0 22px;font-size:13px;font-weight:300;color:rgba(250,247,244,.6)">Ajoutez votre premier bien — il n&rsquo;apparaîtra sur le site qu&rsquo;une fois publié.</p>
+        <button onClick="{{ newBien }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.24em;font-weight:500;padding:13px 26px;border-radius:999px;cursor:pointer">NOUVEAU BIEN</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ biensReady }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid rgba(250,247,244,.12)">
+        <div data-thead style="display:grid;grid-template-columns:64px 1.7fr .8fr .7fr .9fr .8fr .5fr .7fr 44px;gap:16px;padding:12px 18px;font-size:9px;letter-spacing:.24em;color:rgba(250,247,244,.5)">
+          <span></span><span>TITRE</span><span>TYPE</span><span>TRANSACTION</span><span>PRIX</span><span>STATUT</span><span>VUES 30J</span><span>MODIFIÉ LE</span><span></span>
+        </div>
+        <sc-for list="{{ biensRows }}" as="b" hint-placeholder-count="6">
+          <div data-row style="display:grid;grid-template-columns:64px 1.7fr .8fr .7fr .9fr .8fr .5fr .7fr 44px;gap:16px;align-items:center;padding:12px 18px;border-top:1px solid rgba(250,247,244,.08);transition:background .12s" style-hover="background:rgba(250,247,244,.03)">
+            <img src="{{ b.img }}" alt="" style="width:64px;height:44px;object-fit:cover;grid-row:span 2"/>
+            <button data-cell onClick="{{ b.open }}" style="background:none;border:none;color:#FAF7F4;text-align:left;padding:0;font-size:13px;font-weight:400;cursor:pointer;transition:color .12s" style-hover="color:#D9BC85">{{ b.titre }}<span style="display:block;font-size:11px;font-weight:300;color:rgba(250,247,244,.5);margin-top:2px">{{ b.quartier }}</span></button>
+            <span data-cell data-mhide style="font-size:12px;font-weight:300;color:rgba(250,247,244,.7)">{{ b.type }}</span>
+            <span data-cell style="font-size:12px;font-weight:300;color:rgba(250,247,244,.7)">{{ b.trans }}</span>
+            <span data-cell style="font-size:12px;color:#FAF7F4">{{ b.prixFmt }}</span>
+            <span data-cell><span style="{{ b.pillStyle }}">{{ b.statut }}</span></span>
+            <span data-cell data-mhide style="font-size:12px;color:rgba(250,247,244,.6)">{{ b.vues }}</span>
+            <span data-cell data-mhide style="font-size:11px;font-weight:300;color:rgba(250,247,244,.5)">{{ b.modif }}</span>
+            <details data-cell style="position:relative">
+              <summary aria-label="Actions" style="list-style:none;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(250,247,244,.16);border-radius:50%;color:rgba(250,247,244,.7);font-size:14px;letter-spacing:.1em">&hellip;</summary>
+              <div style="position:absolute;right:0;top:38px;z-index:20;background:#0D0A05;border:1px solid rgba(250,247,244,.16);min-width:170px;display:flex;flex-direction:column;padding:6px 0;box-shadow:0 12px 32px rgba(0,0,0,.5)">
+                <button onClick="{{ b.open }}" style="background:none;border:none;color:#FAF7F4;text-align:left;font-size:12px;font-weight:300;padding:9px 16px;cursor:pointer" style-hover="color:#D9BC85">Modifier</button>
+                <button onClick="{{ b.dup }}" style="background:none;border:none;color:#FAF7F4;text-align:left;font-size:12px;font-weight:300;padding:9px 16px;cursor:pointer" style-hover="color:#D9BC85">Dupliquer</button>
+                <button onClick="{{ b.pub }}" style="background:none;border:none;color:#FAF7F4;text-align:left;font-size:12px;font-weight:300;padding:9px 16px;cursor:pointer" style-hover="color:#D9BC85">Publier</button>
+                <button onClick="{{ b.prev }}" style="background:none;border:none;color:#FAF7F4;text-align:left;font-size:12px;font-weight:300;padding:9px 16px;cursor:pointer" style-hover="color:#D9BC85">Aperçu</button>
+                <button onClick="{{ b.arch }}" style="background:none;border:none;color:rgba(250,247,244,.6);text-align:left;font-size:12px;font-weight:300;padding:9px 16px;cursor:pointer;border-top:1px solid rgba(250,247,244,.1)" style-hover="color:#C98B72">Archiver</button>
+              </div>
+            </details>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:11px;font-weight:300;color:rgba(250,247,244,.45);margin-top:12px">{{ biensCount }} bien(s) — seuls les biens « Publié » sont visibles sur le site public.</p>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ vVideos }}" hint-placeholder-val="{{ false }}">
+    <header style="margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">03</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">EN VIDÉO</span></div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Vos reels sur le site.</h1>
+    </header>
+    <section aria-label="Ajouter un reel" style="border:1px solid rgba(250,247,244,.12);padding:22px;margin-bottom:26px">
+      <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:12px">AJOUTER UN REEL</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="url" value="{{ vidUrl }}" onChange="{{ setVidUrl }}" placeholder="Collez un lien TikTok ou Instagram…" aria-label="Lien du reel" style="flex:1 1 300px;background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:12px 14px;border-radius:2px"/>
+        <button onClick="{{ fetchVid }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.24em;font-weight:500;padding:12px 24px;border-radius:999px;cursor:pointer" style-hover="background:#FAF7F4">RÉCUPÉRER</button>
+        <button onClick="{{ uploadMp4 }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.75);font-size:10px;letter-spacing:.24em;padding:12px 24px;border-radius:999px;cursor:pointer" style-hover="border-color:#D9BC85;color:#D9BC85">UPLOADER UN MP4</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <span style="font-size:9px;letter-spacing:.22em;color:rgba(250,247,244,.5);border:1px solid rgba(250,247,244,.18);padding:5px 12px;border-radius:999px">TIKTOK</span>
+        <span style="font-size:9px;letter-spacing:.22em;color:rgba(250,247,244,.5);border:1px solid rgba(250,247,244,.18);padding:5px 12px;border-radius:999px">INSTAGRAM</span>
+      </div>
+      <sc-if value="{{ vidLoading }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:16px 0 0;font-size:12px;font-weight:300;color:rgba(250,247,244,.6)">Récupération des métadonnées…</p>
+      </sc-if>
+      <sc-if value="{{ vidPreview }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:16px;align-items:center;border:1px solid rgba(217,188,133,.4);padding:14px;margin-top:16px;flex-wrap:wrap">
+          <img src="{{ vp.cover }}" alt="" style="width:54px;height:96px;object-fit:cover"/>
+          <div style="flex:1;min-width:180px">
+            <div style="font-size:9px;letter-spacing:.24em;color:#D9BC85">{{ vp.platform }}</div>
+            <div style="font-size:14px;margin-top:6px">{{ vp.titre }}</div>
+            <div style="font-size:12px;font-weight:300;color:rgba(250,247,244,.55);margin-top:4px">{{ vp.author }} · {{ vp.duree }}</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ confirmVid }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.22em;font-weight:500;padding:11px 20px;border-radius:999px;cursor:pointer">CONFIRMER</button>
+            <button onClick="{{ cancelVid }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.7);font-size:10px;letter-spacing:.22em;padding:11px 20px;border-radius:999px;cursor:pointer">ANNULER</button>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
+      <sc-for list="{{ reels }}" as="r" hint-placeholder-count="8">
+        <div draggable="true" onDragStart="{{ r.ds }}" onDragOver="{{ r.dov }}" onDrop="{{ r.dp }}" style="{{ r.cardStyle }}">
+          <div style="position:relative;aspect-ratio:9/16;overflow:hidden">
+            <img src="{{ r.cover }}" alt="{{ r.titre }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+            <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.4),transparent 40%,rgba(13,10,5,.8))"></span>
+            <span aria-hidden="true" title="Glisser pour réordonner" style="position:absolute;top:10px;left:10px;color:rgba(250,247,244,.8);font-size:14px;letter-spacing:2px;cursor:grab">&#8942;&#8942;</span>
+            <span style="position:absolute;top:10px;right:10px;font-size:8px;letter-spacing:.2em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:4px 8px;border-radius:999px">{{ r.platform }}</span>
+            <sc-if value="{{ r.broken }}" hint-placeholder-val="{{ false }}">
+              <span role="alert" style="position:absolute;left:10px;right:10px;bottom:64px;background:oklch(0.42 0.13 25);color:#FAF7F4;font-size:10px;letter-spacing:.14em;padding:6px 10px;text-align:center">LIEN CASSÉ — À REMPLACER</span>
+            </sc-if>
+            <div style="position:absolute;left:10px;right:10px;bottom:10px">
+              <div style="font-size:11px;line-height:1.4">{{ r.titre }}</div>
+              <div style="font-size:10px;font-weight:300;color:rgba(250,247,244,.6);margin-top:3px">{{ r.plays }} lectures · {{ r.bien }}</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid rgba(250,247,244,.1)">
+            <span style="font-size:9px;letter-spacing:.2em;color:rgba(250,247,244,.55)">PUBLIÉ</span>
+            <button role="switch" aria-checked="{{ r.pubStr }}" aria-label="Publié sur le site" onClick="{{ r.toggle }}" style="{{ r.swStyle }}"><span style="{{ r.knobStyle }}"></span></button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ vResa }}" hint-placeholder-val="{{ false }}">
+    <header style="margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">04</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">RÉSERVATIONS</span></div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Demandes &amp; séjours.</h1>
+    </header>
+    <div role="tablist" aria-label="Statut des réservations" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+      <sc-for list="{{ resTabs }}" as="t" hint-placeholder-count="5">
+        <button role="tab" aria-selected="{{ t.cur }}" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} · {{ t.count }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ resaLoading }}" hint-placeholder-val="{{ false }}">
+      <div aria-label="Chargement des réservations" style="border:1px solid rgba(250,247,244,.12)">
+        <sc-for list="{{ skels }}" as="s" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:1fr .7fr .5fr;gap:16px;padding:16px 18px;border-top:1px solid rgba(250,247,244,.08)">
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease infinite"></div>
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease .2s infinite"></div>
+            <div style="height:12px;background:rgba(250,247,244,.08);animation:nvSk 1.4s ease .4s infinite"></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ resaError }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="border:1px solid rgba(201,139,114,.5);padding:36px;text-align:center">
+        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;color:#C98B72">Impossible de charger les réservations.</p>
+        <button onClick="{{ retry }}" style="margin-top:18px;background:none;border:1px solid #D9BC85;color:#D9BC85;font-size:10px;letter-spacing:.24em;padding:11px 24px;border-radius:999px;cursor:pointer">RÉESSAYER</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ resaEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px dashed rgba(250,247,244,.2);padding:44px;text-align:center">
+        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px">Aucune demande dans ce statut.</p>
+        <p style="margin:8px 0 0;font-size:13px;font-weight:300;color:rgba(250,247,244,.6)">Les nouvelles demandes du site apparaissent ici en premier.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ resaReady }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid rgba(250,247,244,.12);margin-bottom:26px">
+        <div data-thead style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr .5fr .7fr .7fr 1.4fr;gap:14px;padding:12px 18px;font-size:9px;letter-spacing:.24em;color:rgba(250,247,244,.5)">
+          <span>NOM</span><span>BIEN</span><span>DATES</span><span>PERS.</span><span>SOURCE</span><span>REÇUE</span><span>ACTIONS</span>
+        </div>
+        <sc-for list="{{ resaRows }}" as="r" hint-placeholder-count="3">
+          <div data-row style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr .5fr .7fr .7fr 1.4fr;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid rgba(250,247,244,.08)">
+            <span data-cell style="grid-column:1/-1;font-size:13px">{{ r.nom }}<span style="display:block;font-size:11px;font-weight:300;color:rgba(250,247,244,.5);margin-top:2px">{{ r.tel }}</span></span>
+            <span data-cell style="font-size:12px;font-weight:300;color:rgba(250,247,244,.75)">{{ r.bien }}</span>
+            <span data-cell style="font-size:12px;font-weight:300;color:rgba(250,247,244,.75)">{{ r.dates }}</span>
+            <span data-cell data-mhide style="font-size:12px;color:rgba(250,247,244,.6)">{{ r.pers }}</span>
+            <span data-cell data-mhide style="font-size:11px;letter-spacing:.14em;color:rgba(250,247,244,.6)">{{ r.source }}</span>
+            <span data-cell style="font-size:11px;font-weight:300;color:#D9BC85">{{ r.age }}</span>
+            <span data-cell data-rowact style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="{{ r.telHref }}" style="border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.8);font-size:9px;letter-spacing:.2em;padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center;transition:border-color .12s,color .12s" style-hover="border-color:#D9BC85;color:#D9BC85">APPELER</a>
+              <a href="{{ r.waHref }}" target="_blank" rel="noopener" style="background:#D9BC85;color:#131007;font-size:9px;letter-spacing:.2em;font-weight:500;padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center;transition:background .12s" style-hover="background:#FAF7F4">WHATSAPP</a>
+            </span>
+            <span data-cell style="grid-column:1/-1;font-size:11px;font-weight:300;font-style:italic;color:rgba(250,247,244,.45)">Note interne : {{ r.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <section aria-label="Calendrier location saisonnière" style="border:1px solid rgba(250,247,244,.12);padding:22px;max-width:460px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+          <span style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">F2 MEUBLÉ — NUITÉE, KIFFANE</span>
+          <span style="font-size:12px;font-family:'Cormorant Garamond',serif;font-style:italic">Juillet 2026</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:9px;letter-spacing:.14em;color:rgba(250,247,244,.45);text-align:center;margin-bottom:6px">
+          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+          <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="35">
+            <span title="{{ d.title }}" style="{{ d.style }}">{{ d.n }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;font-size:10px;font-weight:300;color:rgba(250,247,244,.6);flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:rgba(217,188,133,.35);border:1px solid #D9BC85"></span>Réservé</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:oklch(0.42 0.13 25)"></span>Conflit bloqué</span>
+        </div>
+      </section>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ vAvis }}" hint-placeholder-val="{{ false }}">
+    <header style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">05</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">AVIS</span></div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Modération des avis.</h1>
+      <p style="margin:12px 0 0;font-size:13px;font-weight:300;color:rgba(250,247,244,.6)">Rien n&rsquo;apparaît sur le site public avant votre approbation.</p>
+    </header>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;max-width:760px">
+      <sc-for list="{{ avisList }}" as="a" hint-placeholder-count="2">
+        <article style="border:1px solid rgba(250,247,244,.12);padding:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div><span style="font-size:14px">{{ a.nom }}</span><span style="font-size:11px;font-weight:300;color:rgba(250,247,244,.5);margin-left:10px">{{ a.date }}</span></div>
+            <span aria-label="{{ a.starsLabel }}" style="color:#D9BC85;font-size:13px;letter-spacing:3px">{{ a.stars }}</span>
+          </div>
+          <p style="margin:12px 0 16px;font-size:14px;font-weight:300;line-height:1.7;color:rgba(250,247,244,.8)">{{ a.body }}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button onClick="{{ a.approve }}" style="background:#D9BC85;color:#131007;border:none;font-size:9px;letter-spacing:.22em;font-weight:500;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="background:#FAF7F4">APPROUVER</button>
+            <button onClick="{{ a.reject }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.7);font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="border-color:#C98B72;color:#C98B72">REJETER</button>
+            <button onClick="{{ a.spam }}" style="background:none;border:1px solid rgba(250,247,244,.15);color:rgba(250,247,244,.45);font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="border-color:#C98B72;color:#C98B72">SPAM</button>
+          </div>
+        </article>
+      </sc-for>
+      <sc-if value="{{ avisEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px dashed rgba(250,247,244,.2);padding:40px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px">Boîte vide — tous les avis sont traités.</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ vQuestions }}" hint-placeholder-val="{{ false }}">
+    <header style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">06</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">QUESTIONS</span></div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Questions des visiteurs.</h1>
+      <p style="margin:12px 0 0;font-size:13px;font-weight:300;color:rgba(250,247,244,.6)">Votre réponse n&rsquo;est publiée sur le site qu&rsquo;après clic sur « Publier la réponse ».</p>
+    </header>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;max-width:760px">
+      <sc-for list="{{ questionsList }}" as="a" hint-placeholder-count="1">
+        <article style="border:1px solid rgba(250,247,244,.12);padding:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div><span style="font-size:14px">{{ a.nom }}</span><span style="font-size:11px;font-weight:300;color:rgba(250,247,244,.5);margin-left:10px">{{ a.date }} · {{ a.bien }}</span></div>
+          </div>
+          <p style="margin:12px 0 14px;font-size:14px;font-weight:300;line-height:1.7;color:rgba(250,247,244,.8)">{{ a.body }}</p>
+          <label for="{{ a.taId }}" style="display:block;font-size:9px;letter-spacing:.24em;color:rgba(250,247,244,.55);margin-bottom:8px">RÉPONDRE PUBLIQUEMENT</label>
+          <textarea id="{{ a.taId }}" rows="3" placeholder="Votre réponse, visible par tous une fois publiée…" style="width:100%;box-sizing:border-box;background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:12px;border-radius:2px;resize:vertical"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button onClick="{{ a.publish }}" style="background:#D9BC85;color:#131007;border:none;font-size:9px;letter-spacing:.22em;font-weight:500;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="background:#FAF7F4">PUBLIER LA RÉPONSE</button>
+            <button onClick="{{ a.reject }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.7);font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="border-color:#C98B72;color:#C98B72">REJETER</button>
+            <button onClick="{{ a.spam }}" style="background:none;border:1px solid rgba(250,247,244,.15);color:rgba(250,247,244,.45);font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="border-color:#C98B72;color:#C98B72">SPAM</button>
+          </div>
+        </article>
+      </sc-for>
+      <sc-if value="{{ questionsEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px dashed rgba(250,247,244,.2);padding:40px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px">Aucune question en attente.</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ vVisiteurs }}" hint-placeholder-val="{{ false }}">
+    <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">07</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">VISITEURS</span></div>
+        <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Qui visite votre site.</h1>
+      </div>
+      <div role="group" aria-label="Granularité" style="display:flex;border:1px solid rgba(250,247,244,.18);border-radius:999px;overflow:hidden">
+        <sc-for list="{{ visModes }}" as="m" hint-placeholder-count="3">
+          <button onClick="{{ m.go }}" aria-pressed="{{ m.cur }}" style="{{ m.style }}">{{ m.label }}</button>
+        </sc-for>
+      </div>
+    </header>
+    <div data-cols style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-bottom:24px">
+      <section aria-label="Visites dans le temps" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
+          <span style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">VISITES — {{ visLabel }}</span>
+          <span style="font-size:12px;color:rgba(250,247,244,.6)">{{ visUniques }} visiteurs uniques</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:140px">
+          <sc-for list="{{ visBars }}" as="b" hint-placeholder-count="14">
+            <div title="{{ b.title }}" style="{{ b.style }}"></div>
+          </sc-for>
+        </div>
+        <p style="margin:16px 0 0;font-size:11px;font-weight:300;color:rgba(250,247,244,.45)">Visiteurs comptés via une empreinte anonyme salée quotidiennement — sans cookies, sans données personnelles.</p>
+      </section>
+      <section aria-label="Conversions" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:6px">CONVERSIONS</div>
+        <sc-for list="{{ convs }}" as="c" hint-placeholder-count="4">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(250,247,244,.08);padding:12px 2px">
+            <span style="font-size:13px;font-weight:300">{{ c.label }}</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#D9BC85">{{ c.n }}</span>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid rgba(250,247,244,.08);padding:12px 2px;display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:13px;font-weight:300">Appareils</span>
+          <span style="font-size:12px;color:rgba(250,247,244,.7)">Mobile 78% · Desktop 19% · Tablette 3%</span>
+        </div>
+      </section>
+    </div>
+    <div data-cols style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <section aria-label="Pages les plus vues" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:6px">PAGES LES PLUS VUES</div>
+        <sc-for list="{{ topPages }}" as="p" hint-placeholder-count="5">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(250,247,244,.08);padding:11px 2px">
+            <span style="font-size:12px;font-weight:300;color:rgba(250,247,244,.8)">{{ p.path }}</span>
+            <span style="font-size:12px;color:rgba(250,247,244,.55)">{{ p.n }}</span>
+          </div>
+        </sc-for>
+      </section>
+      <section aria-label="Sources de trafic" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:16px">SOURCES</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ refs }}" as="r" hint-placeholder-count="4">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="font-weight:300">{{ r.name }}</span><span style="color:rgba(250,247,244,.55)">{{ r.pct }}%</span></div>
+              <div style="height:4px;background:rgba(250,247,244,.08)"><div style="{{ r.barStyle }}"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ vReglages }}" hint-placeholder-val="{{ false }}">
+    <header style="margin-bottom:26px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span style="font-size:10px;letter-spacing:.3em;color:#D9BC85">08</span><span style="width:32px;height:1px;background:rgba(250,247,244,.25)"></span><span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.55)">RÉGLAGES</span></div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px)">Réglages de l&rsquo;agence.</h1>
+    </header>
+    <div style="display:flex;flex-direction:column;gap:22px;max-width:720px">
+      <section aria-label="Coordonnées" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:16px">COORDONNÉES PUBLIQUES</div>
+        <div data-cols style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TÉLÉPHONE / WHATSAPP<input defaultValue="0542 76 50 60" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">2E LIGNE<input defaultValue="0799 34 15 38" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">EMAIL<input defaultValue="nova.immobilier00@gmail.com" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">ADRESSE<input defaultValue="Kiffane, Les Dahlias — à côté du Café Arabica, Tlemcen" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+        </div>
+      </section>
+      <section aria-label="Réseaux sociaux" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:16px">RÉSEAUX SOCIAUX</div>
+        <div data-cols style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">INSTAGRAM<input defaultValue="@nova_immobilier_dz" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TIKTOK<input defaultValue="@nova_immobilierr_dz" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">BOUTIQUE OUEDKNISS<input defaultValue="ouedkniss.com/store/22907" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+        </div>
+        <div role="status" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(201,139,114,.5);padding:14px 16px;margin-top:16px">
+          <span style="font-size:12px;font-weight:300"><span style="color:#C98B72;letter-spacing:.14em;font-size:10px">JETON INSTAGRAM</span><span style="display:block;margin-top:4px;color:rgba(250,247,244,.8)">Expire dans 9 jours (le 7 août 2026) — renouvelez-le pour garder les reels synchronisés.</span></span>
+          <button onClick="{{ toastRenew }}" style="background:none;border:1px solid #D9BC85;color:#D9BC85;font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer">RENOUVELER</button>
+        </div>
+      </section>
+      <section aria-label="Chiffres de la page d'accueil" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:16px">CHIFFRES AFFICHÉS SUR LE SITE</div>
+        <div data-cols style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">BIENS ACTIFS<input defaultValue="130+" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">ABONNÉS INSTAGRAM<input defaultValue="22,5K" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">ABONNÉS TIKTOK<input defaultValue="32,8K" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">LIKES TIKTOK<input defaultValue="294K" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px 12px;border-radius:2px"/></label>
+        </div>
+      </section>
+      <section aria-label="Sécurité" style="border:1px solid rgba(250,247,244,.12);padding:22px">
+        <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55);margin-bottom:16px">SÉCURITÉ</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:300">Double authentification<span style="display:block;font-size:11px;color:rgba(250,247,244,.5);margin-top:3px">Code demandé à chaque connexion depuis un nouvel appareil.</span></span>
+          <span style="font-size:10px;letter-spacing:.22em;color:#4E7A4A;border:1px solid rgba(78,122,74,.6);padding:7px 14px;border-radius:999px">ACTIVÉE</span>
+        </div>
+        <p style="margin:16px 0 0;font-size:11px;font-weight:300;color:rgba(250,247,244,.45)">Votre mot de passe n&rsquo;est jamais affiché ni stocké dans cette interface. Pour le changer, un lien sécurisé vous est envoyé par email.</p>
+      </section>
+      <div><button onClick="{{ toastSave }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.24em;font-weight:500;padding:14px 30px;border-radius:999px;cursor:pointer" style-hover="background:#FAF7F4">ENREGISTRER LES RÉGLAGES</button></div>
+    </div>
+  </sc-if>
+
+  </div>
+</main>
+
+<sc-if value="{{ editorOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Éditeur de bien" style="position:fixed;inset:0;z-index:130;background:#131007;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,3vw,40px);border-bottom:1px solid rgba(250,247,244,.12)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button onClick="{{ closeEditor }}" aria-label="Fermer l'éditeur" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.8);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px" style-hover="border-color:#D9BC85;color:#D9BC85">&larr;</button>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:20px">{{ ed.titre }}</span>
+        <span style="{{ ed.pillStyle }}">{{ ed.statut }}</span>
+      </div>
+      <span style="font-size:10px;letter-spacing:.24em;color:rgba(250,247,244,.45)" data-mhide>MODIFIÉ {{ ed.modif }}</span>
+    </div>
+    <div data-cols style="flex:1;overflow-y:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,40px)">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TITRE<input defaultValue="{{ ed.titre }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:14px;font-weight:300;padding:12px;border-radius:2px"/></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">SLUG<input defaultValue="{{ ed.slug }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:rgba(250,247,244,.7);font-size:13px;font-weight:300;padding:12px;border-radius:2px"/></label>
+        <div data-cols style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">QUARTIER<select defaultValue="{{ ed.quartier }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"><option>Kiffane</option><option>Les Dahlias</option><option>Milka</option><option>Imama</option><option>Mansourah</option><option>Centre-ville</option><option>Chetouane</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TYPE<select defaultValue="{{ ed.type }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"><option>Appartement</option><option>Villa</option><option>Duplex</option><option>Maison</option><option>Terrain</option><option>Local commercial</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TRANSACTION<select defaultValue="{{ ed.trans }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"><option>Vente</option><option>Location</option><option>Nuitée</option></select></label>
+        </div>
+        <div data-cols style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">PRIX (DA)<input inputMode="numeric" defaultValue="{{ ed.prixRaw }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:14px;padding:12px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">UNITÉ<select defaultValue="{{ ed.unit }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"><option value="">Prix total</option><option value="/mois">DA / mois</option><option value="/nuit">DA / nuit</option></select></label>
+        </div>
+        <div data-cols style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">SURFACE M²<input inputMode="numeric" defaultValue="{{ ed.surface }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">PIÈCES<input inputMode="numeric" defaultValue="{{ ed.pieces }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">CHAMBRES<input inputMode="numeric" defaultValue="{{ ed.chambres }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">SDB<input inputMode="numeric" defaultValue="{{ ed.sdb }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">ÉTAGE<input defaultValue="{{ ed.etage }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;padding:11px;border-radius:2px"/></label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">DESCRIPTION<textarea rows="5" defaultValue="{{ ed.desc }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;line-height:1.7;padding:12px;border-radius:2px;resize:vertical"></textarea></label>
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55);margin-bottom:10px">ÉQUIPEMENTS</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="9">
+              <button onClick="{{ c.toggle }}" aria-pressed="{{ c.onStr }}" style="{{ c.style }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(250,247,244,.1);padding-top:16px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">SEO</div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">TITRE SEO<input defaultValue="{{ ed.seoTitle }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:13px;font-weight:300;padding:11px;border-radius:2px"/></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.2em;color:rgba(250,247,244,.55)">DESCRIPTION SEO<textarea rows="2" defaultValue="{{ ed.seoDesc }}" style="background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.16);color:#FAF7F4;font-size:12px;font-weight:300;padding:11px;border-radius:2px;resize:vertical"></textarea></label>
+        </div>
+        <div style="border-top:1px solid rgba(201,139,114,.35);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="font-size:12px;font-weight:300;color:rgba(250,247,244,.55)">Zone dangereuse — cette action est irréversible.</span>
+          <button onClick="{{ openDel }}" style="background:none;border:1px solid rgba(201,139,114,.6);color:#C98B72;font-size:9px;letter-spacing:.22em;padding:10px 18px;border-radius:999px;cursor:pointer" style-hover="background:rgba(201,139,114,.12)">SUPPRIMER DÉFINITIVEMENT</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+          <span style="font-size:10px;letter-spacing:.26em;color:rgba(250,247,244,.55)">PHOTOS — GLISSER POUR RÉORDONNER</span>
+          <span style="font-size:10px;color:rgba(250,247,244,.45)">{{ photoCount }}/9</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
+            <div draggable="true" onDragStart="{{ p.ds }}" onDragOver="{{ p.dov }}" onDrop="{{ p.dp }}" style="{{ p.style }}">
+              <img src="{{ p.src }}" alt="Photo du bien" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+              <sc-if value="{{ p.cover }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:6px;left:6px;background:#D9BC85;color:#131007;font-size:8px;letter-spacing:.2em;font-weight:500;padding:4px 8px">COVER</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div role="button" tabindex="0" onClick="{{ startUpload }}" style="margin-top:12px;border:1px dashed rgba(250,247,244,.25);padding:22px;text-align:center;cursor:pointer;transition:border-color .12s" style-hover="border-color:#D9BC85">
+          <div style="font-size:12px;font-weight:300;color:rgba(250,247,244,.7)">Déposez des photos ici ou cliquez pour parcourir</div>
+          <div style="font-size:10px;color:rgba(250,247,244,.45);margin-top:6px">JPG / PNG — converties automatiquement en WebP</div>
+          <sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:14px">
+              <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:#D9BC85;margin-bottom:6px"><span>CONVERSION WEBP…</span><span>{{ uploadPct }}%</span></div>
+              <div style="height:3px;background:rgba(250,247,244,.1)"><div style="{{ uploadBarStyle }}"></div></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px clamp(20px,3vw,40px);border-top:1px solid rgba(250,247,244,.12);background:#0D0A05">
+      <span style="font-size:11px;font-weight:300;color:rgba(250,247,244,.45)" data-mhide>Les modifications ne sont visibles qu&rsquo;après publication.</span>
+      <div data-rowact style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onClick="{{ saveDraft }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.8);font-size:10px;letter-spacing:.22em;padding:12px 22px;border-radius:999px;cursor:pointer" style-hover="border-color:#D9BC85;color:#D9BC85">ENREGISTRER LE BROUILLON</button>
+        <button onClick="{{ previewPub }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.8);font-size:10px;letter-spacing:.22em;padding:12px 22px;border-radius:999px;cursor:pointer" style-hover="border-color:#D9BC85;color:#D9BC85">APERÇU PUBLIC</button>
+        <button onClick="{{ publish }}" style="background:#D9BC85;color:#131007;border:none;font-size:10px;letter-spacing:.22em;font-weight:500;padding:12px 26px;border-radius:999px;cursor:pointer" style-hover="background:#FAF7F4">PUBLIER</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Confirmer la suppression" style="position:fixed;inset:0;z-index:140;background:rgba(13,10,5,.8);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div style="background:#131007;border:1px solid rgba(201,139,114,.5);max-width:440px;width:100%;padding:28px">
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;color:#C98B72">Supprimer définitivement ?</h2>
+      <p style="margin:12px 0 18px;font-size:13px;font-weight:300;line-height:1.7;color:rgba(250,247,244,.7)">Ce bien, ses photos et ses statistiques seront effacés. Pour confirmer, tapez le titre exact :<br/><strong style="font-weight:500;color:#FAF7F4">{{ ed.titre }}</strong></p>
+      <input value="{{ delText }}" onChange="{{ setDelText }}" aria-label="Tapez le titre du bien pour confirmer" placeholder="Titre du bien…" style="width:100%;box-sizing:border-box;background:rgba(250,247,244,.04);border:1px solid rgba(250,247,244,.2);color:#FAF7F4;font-size:13px;padding:12px;border-radius:2px"/>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+        <button onClick="{{ closeDel }}" style="background:none;border:1px solid rgba(250,247,244,.25);color:rgba(250,247,244,.75);font-size:10px;letter-spacing:.22em;padding:11px 20px;border-radius:999px;cursor:pointer">ANNULER</button>
+        <button onClick="{{ confirmDel }}" disabled="{{ delDisabled }}" style="{{ delBtnStyle }}">SUPPRIMER</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:160;background:#0D0A05;border:1px solid #D9BC85;color:#FAF7F4;font-size:12px;font-weight:300;letter-spacing:.06em;padding:13px 24px;box-shadow:0 12px 32px rgba(0,0,0,.5)">{{ toast }}</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;demoState&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;normal&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;normal&quot;, &quot;vide&quot;, &quot;chargement&quot;, &quot;erreur&quot;], &quot;section&quot;: &quot;Démonstration&quot;}
+}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const img = (id, w) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + w + '&q=70';
+    const I = {
+      a: img('photo-1613490493576-7fde63acd811', 300), b: img('photo-1600607687939-ce8a6c25118c', 300),
+      c: img('photo-1600596542815-ffad4c1539a9', 300), d: img('photo-1600566753086-00f18fb6b3ea', 300),
+      e: img('photo-1560448204-e02f11c3d0e2', 300), f: img('photo-1600210492486-724fe5c67fb0', 300),
+      g: img('photo-1500382017468-9049fed747ef', 300), h: img('photo-1497366216548-37526070297c', 300),
+      i: img('photo-1502005229762-cf1b2da7c5d6', 300), j: img('photo-1512917774080-9991f1c4c750', 300),
+      k: img('photo-1600585154340-be6161a56a0c', 300), l: img('photo-1600607687920-4e2a09cf159d', 300)
+    };
+    this.imgs = I;
+    this.state = {
+      view: 'overview', period: '30j', kv: [0, 0, 0, 0],
+      q: '', fStatut: 'Tous statuts', fType: 'Tous types', fTrans: 'Toutes transactions', fQuartier: 'Tous quartiers',
+      biens: [
+        { id: 1, titre: 'F4 haut standing, prête à habiter', quartier: 'Kiffane', type: 'Appartement', trans: 'Vente', prix: 16500000, unit: '', statut: 'Publié', vues: 214, modif: '26 juil. 2026', img: I.b, surface: 118, pieces: 4, chambres: 3, sdb: 2, etage: '3e' },
+        { id: 2, titre: 'Villa avec jardin, bien rare', quartier: 'Les Dahlias', type: 'Villa', trans: 'Vente', prix: 52000000, unit: '', statut: 'Publié', vues: 187, modif: '25 juil. 2026', img: I.c, surface: 320, pieces: 7, chambres: 5, sdb: 3, etage: 'R+1' },
+        { id: 3, titre: 'F3 lumineux, cuisine équipée', quartier: 'Milka', type: 'Appartement', trans: 'Location', prix: 45000, unit: '/mois', statut: 'Publié', vues: 143, modif: '24 juil. 2026', img: I.i, surface: 92, pieces: 3, chambres: 2, sdb: 1, etage: '2e' },
+        { id: 4, titre: 'F2 meublé — location nuitée', quartier: 'Kiffane', type: 'Appartement', trans: 'Nuitée', prix: 8000, unit: '/nuit', statut: 'Réservé', vues: 129, modif: '27 juil. 2026', img: I.f, surface: 64, pieces: 2, chambres: 1, sdb: 1, etage: '1er' },
+        { id: 5, titre: 'Duplex standing, double façade', quartier: 'Imama', type: 'Duplex', trans: 'Vente', prix: 24800000, unit: '', statut: 'Publié', vues: 118, modif: '22 juil. 2026', img: I.d, surface: 165, pieces: 5, chambres: 4, sdb: 2, etage: '4e-5e' },
+        { id: 6, titre: 'Local commercial, axe passant', quartier: 'Centre-ville', type: 'Local commercial', trans: 'Location', prix: 120000, unit: '/mois', statut: 'Publié', vues: 96, modif: '21 juil. 2026', img: I.h, surface: 85, pieces: 2, chambres: 0, sdb: 1, etage: 'RDC' },
+        { id: 7, titre: 'Terrain 240 m², acte notarié', quartier: 'Chetouane', type: 'Terrain', trans: 'Vente', prix: 9600000, unit: '', statut: 'Publié', vues: 88, modif: '19 juil. 2026', img: I.g, surface: 240, pieces: 0, chambres: 0, sdb: 0, etage: '—' },
+        { id: 8, titre: 'Maison R+2, cour intérieure', quartier: 'Mansourah', type: 'Maison', trans: 'Vente', prix: 31000000, unit: '', statut: 'Brouillon', vues: 0, modif: '28 juil. 2026', img: I.k, surface: 210, pieces: 6, chambres: 4, sdb: 2, etage: 'R+2' },
+        { id: 9, titre: 'F5 vue dégagée, 2 salons', quartier: 'Kiffane', type: 'Appartement', trans: 'Vente', prix: 21500000, unit: '', statut: 'Publié', vues: 74, modif: '18 juil. 2026', img: I.e, surface: 142, pieces: 5, chambres: 3, sdb: 2, etage: '5e' },
+        { id: 10, titre: 'Showroom vitré, grand boulevard', quartier: 'Imama', type: 'Local commercial', trans: 'Location', prix: 220000, unit: '/mois', statut: 'Brouillon', vues: 0, modif: '17 juil. 2026', img: I.l, surface: 160, pieces: 1, chambres: 0, sdb: 1, etage: 'RDC' },
+        { id: 11, titre: 'F3 rénové, proche commodités', quartier: 'Les Dahlias', type: 'Appartement', trans: 'Vente', prix: 13200000, unit: '', statut: 'Vendu', vues: 61, modif: '10 juil. 2026', img: I.a, surface: 88, pieces: 3, chambres: 2, sdb: 1, etage: '1er' },
+        { id: 12, titre: 'Villa piscine, haut standing', quartier: 'Mansourah', type: 'Villa', trans: 'Nuitée', prix: 25000, unit: '/nuit', statut: 'Archivé', vues: 39, modif: '2 juil. 2026', img: I.j, surface: 380, pieces: 8, chambres: 5, sdb: 4, etage: 'R+1' }
+      ],
+      editorId: null, delOpen: false, delText: '', uploading: false, uploadPct: 0,
+      chipsSel: ['Climatisation', 'Cuisine équipée', 'Balcon'],
+      photos: [I.b, I.i, I.d, I.f, I.e, I.k, I.c, I.l, I.a],
+      dragIdx: null, dragReel: null,
+      vidUrl: '', vidState: 'idle',
+      reels: [
+        { id: 1, titre: 'Visite guidée — F4 Kiffane', platform: 'TIKTOK', plays: '48,2K', bien: 'F4 Kiffane', pub: true, broken: false, cover: I.b },
+        { id: 2, titre: 'Villa Les Dahlias — jardin', platform: 'INSTAGRAM', plays: '31,7K', bien: 'Villa Les Dahlias', pub: true, broken: false, cover: I.c },
+        { id: 3, titre: 'F2 nuitée — check-in', platform: 'TIKTOK', plays: '27,9K', bien: 'F2 Kiffane', pub: true, broken: false, cover: I.f },
+        { id: 4, titre: 'Duplex Imama — double façade', platform: 'INSTAGRAM', plays: '19,4K', bien: 'Duplex Imama', pub: true, broken: true, cover: I.d },
+        { id: 5, titre: 'Terrain Chetouane — bornage', platform: 'TIKTOK', plays: '12,1K', bien: 'Terrain Chetouane', pub: false, broken: false, cover: I.g },
+        { id: 6, titre: 'F5 Kiffane — 2 salons', platform: 'TIKTOK', plays: '9,8K', bien: 'F5 Kiffane', pub: true, broken: false, cover: I.e },
+        { id: 7, titre: 'Local Centre-ville — vitrine', platform: 'INSTAGRAM', plays: '7,2K', bien: 'Local Centre-ville', pub: false, broken: false, cover: I.h },
+        { id: 8, titre: 'Conseils — acheter depuis l\u2019\u00e9tranger', platform: 'TIKTOK', plays: '54,6K', bien: 'Sans bien lié', pub: true, broken: false, cover: I.j }
+      ],
+      resTab: 'Nouvelle',
+      resas: [
+        { id: 1, nom: 'Amine B.', tel: '0550 12 34 56', bien: 'F2 meublé — Nuitée, Kiffane', dates: '2 → 5 août 2026', pers: 3, source: 'INSTAGRAM', age: 'il y a 2 h', statut: 'Nouvelle', note: 'Demande un lit bébé.' },
+        { id: 2, nom: 'Karima L.', tel: '0661 98 76 54', bien: 'F2 meublé — Nuitée, Kiffane', dates: '9 → 12 août 2026', pers: 2, source: 'SITE', age: 'il y a 5 h', statut: 'Nouvelle', note: 'Arrivée tardive prévue (22 h).' },
+        { id: 3, nom: 'Yacine M. (France)', tel: '+33 6 12 45 78 90', bien: 'Villa piscine — Nuitée, Mansourah', dates: '15 → 22 août 2026', pers: 6, source: 'TIKTOK', age: 'il y a 1 j', statut: 'Nouvelle', note: 'Diaspora — paiement à l\u2019arriv\u00e9e.' },
+        { id: 4, nom: 'Souad T.', tel: '0770 45 23 89', bien: 'F3 lumineux — Location, Milka', dates: 'Visite le 31 juil.', pers: 1, source: 'OUEDKNISS', age: 'il y a 2 j', statut: 'Contactée', note: 'Rappeler après 17 h.' },
+        { id: 5, nom: 'Hichem D.', tel: '0542 88 11 27', bien: 'F4 haut standing — Vente, Kiffane', dates: 'Visite le 1er août', pers: 2, source: 'INSTAGRAM', age: 'il y a 3 j', statut: 'Contactée', note: 'Financement en cours.' },
+        { id: 6, nom: 'Famille Rahmoun', tel: '0658 33 90 41', bien: 'F2 meublé — Nuitée, Kiffane', dates: '18 → 22 juil. 2026', pers: 4, source: 'SITE', age: 'il y a 10 j', statut: 'Confirmée', note: 'Caution reçue.' },
+        { id: 7, nom: 'Nabil A.', tel: '0770 20 65 12', bien: 'F2 meublé — Nuitée, Kiffane', dates: '3 → 7 juil. 2026', pers: 2, source: 'TIKTOK', age: 'il y a 3 sem.', statut: 'Terminée', note: 'Séjour sans incident.' },
+        { id: 8, nom: 'Imène K.', tel: '0555 74 08 63', bien: 'Villa piscine — Nuitée, Mansourah', dates: '20 → 24 juil. 2026', pers: 8, source: 'INSTAGRAM', age: 'il y a 2 sem.', statut: 'Annulée', note: 'Chevauchement — dates bloquées.' }
+      ],
+      avis: [
+        { id: 1, nom: 'Rachid B.', date: '27 juil. 2026', n: 5, body: 'Agence sérieuse. J\u2019ai achet\u00e9 un F4 \u00e0 Kiffane depuis Lyon, tout s\u2019est fait en visio et par WhatsApp. Estimation honn\u00eate, aucune surprise \u00e0 la signature.' },
+        { id: 2, nom: 'Meriem Z.', date: '26 juil. 2026', n: 4, body: 'Location trouv\u00e9e en une semaine \u00e0 Milka. Tr\u00e8s r\u00e9actifs, toujours joignables. Petit b\u00e9mol sur l\u2019horaire d\u2019une visite, sinon parfait.' }
+      ],
+      questions: [
+        { id: 1, nom: 'Sofiane G.', date: '28 juil. 2026', bien: 'Terrain 240 m² — Chetouane', body: 'Le terrain est-il livrable avec acte et livret foncier ? Peut-on construire un R+3 dans cette zone ?' }
+      ],
+      visMode: 'semaine', toast: ''
+    };
+  }
+
+  componentDidMount() {
+    const g = document.querySelector('[data-grain]');
+    if (g) g.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='180' height='180' filter='url(#n)' opacity='0.6'/></svg>") + '")';
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.animateKpis();
+    this._esc = (e) => { if (e.key === 'Escape') this.setState({ delOpen: false, editorId: this.state.delOpen ? this.state.editorId : null }); };
+    window.addEventListener('keydown', this._esc);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._esc); clearInterval(this._up); }
+
+  kpiTargets() {
+    const t = { '7j': [342, 118, 3, 3], '30j': [1284, 412, 9, 3], '90j': [3912, 1120, 24, 3] };
+    return t[this.state.period];
+  }
+  animateKpis() {
+    const targets = this.kpiTargets();
+    if (this.rm) { this.setState({ kv: targets }); return; }
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      this.setState({ kv: targets.map((v) => Math.round(v * e)) });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  fmtDA(n, unit) { return n.toLocaleString('fr-DZ').replace(/\u202f|,/g, '\u00a0') + '\u00a0DA' + (unit || ''); }
+  pill(statut) {
+    const map = {
+      'Brouillon': ['rgba(250,247,244,.6)', 'rgba(250,247,244,.25)'],
+      'Publié': ['#4E7A4A', 'rgba(78,122,74,.6)'],
+      'Réservé': ['#D9BC85', 'rgba(217,188,133,.55)'],
+      'Vendu': ['#C98B72', 'rgba(201,139,114,.55)'],
+      'Archivé': ['rgba(250,247,244,.4)', 'rgba(250,247,244,.15)']
+    };
+    const [c, b] = map[statut] || map['Brouillon'];
+    return 'display:inline-block;font-size:9px;letter-spacing:.2em;color:' + c + ';border:1px solid ' + b + ';padding:5px 12px;border-radius:999px;white-space:nowrap';
+  }
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+
+  renderVals() {
+    const s = this.state, S = (o) => this.setState(o), toast = (m) => this.showToast(m);
+    const ds = this.props.demoState ?? 'normal';
+    const navDefs = [
+      ['overview', "Vue d'ensemble", 'VUE', null, false],
+      ['biens', 'Biens', 'BIENS', 12, false],
+      ['videos', 'En vidéo', 'VIDÉO', 8, false],
+      ['resa', 'Réservations', 'RÉSA', 3, true],
+      ['avis', 'Avis', 'AVIS', s.avis.length, false],
+      ['questions', 'Questions', 'QUEST.', s.questions.length, false],
+      ['visiteurs', 'Visiteurs', 'VISIT.', null, false],
+      ['reglages', 'Réglages', 'RÉGL.', null, false]
+    ];
+    const navItems = navDefs.map(([id, label, short, count, dot]) => {
+      const cur = s.view === id;
+      return {
+        label, short, count, dot: !!dot && !cur, cur: cur ? 'page' : 'false',
+        style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:' + (cur ? 'rgba(217,188,133,.1)' : 'none') + ';border:none;border-left:2px solid ' + (cur ? '#D9BC85' : 'transparent') + ';color:' + (cur ? '#D9BC85' : 'rgba(250,247,244,.75)') + ';font-size:12px;letter-spacing:.12em;font-weight:' + (cur ? '400' : '300') + ';text-align:left;padding:11px 14px;cursor:pointer;transition:background .12s,color .12s',
+        go: () => S({ view: id })
+      };
+    });
+    const tabIds = ['overview', 'biens', 'resa', 'avis', 'reglages'];
+    const tabItems = navItems.filter((_, i) => tabIds.includes(navDefs[i][0])).map((it, i) => ({
+      ...it,
+      tabStyle: 'flex:1;min-height:54px;background:none;border:none;border-top:2px solid ' + (it.cur === 'page' ? '#D9BC85' : 'transparent') + ';color:' + (it.cur === 'page' ? '#D9BC85' : 'rgba(250,247,244,.6)') + ';font-size:9px;letter-spacing:.18em;cursor:pointer'
+    }));
+
+    const kLabels = ['VUES', 'VISITEURS UNIQUES', 'RÉSERVATIONS', 'AVIS EN ATTENTE'];
+    const deltas = { '7j': ['+9%', '+6%', '+1', '±0'], '30j': ['+18%', '+12%', '+3', '-1'], '90j': ['+31%', '+24%', '+8', '+2'] }[s.period];
+    const kpis = kLabels.map((label, i) => ({
+      label, value: s.kv[i].toLocaleString('fr-DZ'), delta: deltas[i],
+      deltaStyle: 'margin-top:8px;font-size:11px;font-weight:300;color:' + (deltas[i].startsWith('-') ? '#C98B72' : '#4E7A4A')
+    }));
+    const spark = [28, 34, 31, 40, 38, 45, 52, 47, 44, 58, 61, 55, 63, 59, 70, 66, 72, 68, 61, 75, 82, 78, 71, 84, 88, 79, 91, 86, 94, 90];
+    const max = 100;
+    const pts = spark.map((v, i) => (i * (560 / 29)).toFixed(1) + ',' + (70 - v / max * 66).toFixed(1)).join(' ');
+
+    let rows = s.biens.filter((b) =>
+      (s.q === '' || (b.titre + b.quartier).toLowerCase().includes(s.q.toLowerCase())) &&
+      (s.fStatut === 'Tous statuts' || b.statut === s.fStatut) &&
+      (s.fType === 'Tous types' || b.type === s.fType) &&
+      (s.fTrans === 'Toutes transactions' || b.trans === s.fTrans) &&
+      (s.fQuartier === 'Tous quartiers' || b.quartier === s.fQuartier)
+    );
+    const mkRow = (b) => ({
+      ...b, prixFmt: this.fmtDA(b.prix, b.unit), pillStyle: this.pill(b.statut),
+      open: () => S({ editorId: b.id, chipsSel: ['Climatisation', 'Cuisine équipée', 'Balcon'], delText: '' }),
+      dup: () => toast('Bien dupliqué en brouillon : « ' + b.titre + ' »'),
+      pub: () => { S({ biens: s.biens.map((x) => x.id === b.id ? { ...x, statut: 'Publié' } : x) }); toast('Publié sur le site : « ' + b.titre + ' »'); },
+      prev: () => toast('Aperçu public ouvert dans un nouvel onglet.'),
+      arch: () => { S({ biens: s.biens.map((x) => x.id === b.id ? { ...x, statut: 'Archivé' } : x) }); toast('Bien archivé.'); }
+    });
+    const biensRows = (ds === 'vide' ? [] : rows).map(mkRow);
+    const topBiens = [...s.biens].sort((a, b) => b.vues - a.vues).slice(0, 5).map((b, i) => ({ ...mkRow(b), rank: '0' + (i + 1) }));
+
+    const edB = s.biens.find((b) => b.id === s.editorId) || s.biens[0];
+    const ed = {
+      ...edB, prixRaw: edB.prix, pillStyle: this.pill(edB.statut),
+      slug: edB.titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      desc: edB.titre + ' — ' + edB.quartier + ', Tlemcen. ' + (edB.surface ? edB.surface + ' m², ' : '') + 'proche commodités. Contact WhatsApp h24 pour visite sur place ou en vidéo.',
+      seoTitle: edB.titre + ' | ' + edB.quartier + ', Tlemcen — Nova Immobilier',
+      seoDesc: edB.trans + ' à ' + edB.quartier + ', Tlemcen. ' + this.fmtDA(edB.prix, edB.unit) + '. Estimation gratuite, accompagnement complet.'
+    };
+    const chipDefs = ['Climatisation', 'Chauffage central', 'Ascenseur', 'Garage', 'Jardin', 'Cuisine équipée', 'Meublé', 'Balcon', 'Sécurité 24h'];
+    const chips = chipDefs.map((label) => {
+      const on = s.chipsSel.includes(label);
+      return {
+        label, onStr: on ? 'true' : 'false',
+        style: 'background:' + (on ? 'rgba(217,188,133,.14)' : 'none') + ';border:1px solid ' + (on ? '#D9BC85' : 'rgba(250,247,244,.2)') + ';color:' + (on ? '#D9BC85' : 'rgba(250,247,244,.65)') + ';font-size:11px;font-weight:300;padding:8px 16px;border-radius:999px;cursor:pointer;transition:border-color .12s,color .12s',
+        toggle: () => S({ chipsSel: on ? s.chipsSel.filter((c) => c !== label) : [...s.chipsSel, label] })
+      };
+    });
+    const photos = s.photos.map((src, i) => ({
+      src, cover: i === 0,
+      style: 'position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(250,247,244,.14);cursor:grab' + (s.dragIdx === i ? ';outline:2px solid #D9BC85' : ''),
+      ds: (e) => { this.setState({ dragIdx: i }); e.dataTransfer.effectAllowed = 'move'; },
+      dov: (e) => e.preventDefault(),
+      dp: (e) => {
+        e.preventDefault();
+        const from = s.dragIdx; if (from === null || from === i) return S({ dragIdx: null });
+        const arr = [...s.photos]; const [m] = arr.splice(from, 1); arr.splice(i, 0, m);
+        S({ photos: arr, dragIdx: null }); toast(i === 0 ? 'Photo définie comme cover.' : 'Ordre des photos mis à jour.');
+      }
+    }));
+
+    const vidLoading = s.vidState === 'loading';
+    const isTk = s.vidUrl.includes('tiktok');
+    const vp = { platform: isTk ? 'TIKTOK' : 'INSTAGRAM', cover: this.imgs.e, author: isTk ? '@nova_immobilierr_dz' : '@nova_immobilier_dz', titre: 'Visite guidée — F5 vue dégagée, Kiffane', duree: '0:47' };
+    const reels = s.reels.map((r, i) => ({
+      ...r, pubStr: r.pub ? 'true' : 'false',
+      cardStyle: 'border:1px solid ' + (r.broken ? 'rgba(201,139,114,.55)' : 'rgba(250,247,244,.12)') + ';background:#0D0A05' + (s.dragReel === i ? ';outline:2px solid #D9BC85' : ''),
+      swStyle: 'position:relative;width:38px;height:20px;border-radius:999px;border:1px solid ' + (r.pub ? '#D9BC85' : 'rgba(250,247,244,.3)') + ';background:' + (r.pub ? 'rgba(217,188,133,.25)' : 'none') + ';cursor:pointer;transition:background .12s,border-color .12s',
+      knobStyle: 'position:absolute;top:2px;left:' + (r.pub ? '19px' : '2px') + ';width:14px;height:14px;border-radius:50%;background:' + (r.pub ? '#D9BC85' : 'rgba(250,247,244,.5)') + ';transition:left .12s',
+      toggle: () => S({ reels: s.reels.map((x) => x.id === r.id ? { ...x, pub: !x.pub } : x) }),
+      ds: (e) => { this.setState({ dragReel: i }); e.dataTransfer.effectAllowed = 'move'; },
+      dov: (e) => e.preventDefault(),
+      dp: (e) => {
+        e.preventDefault(); const from = s.dragReel; if (from === null || from === i) return S({ dragReel: null });
+        const arr = [...s.reels]; const [m] = arr.splice(from, 1); arr.splice(i, 0, m);
+        S({ reels: arr, dragReel: null }); toast('Ordre des reels mis à jour.');
+      }
+    }));
+
+    const statuses = ['Nouvelle', 'Contactée', 'Confirmée', 'Terminée', 'Annulée'];
+    const resTabs = statuses.map((st) => {
+      const cur = st === s.resTab;
+      return {
+        label: st.toUpperCase(), count: s.resas.filter((r) => r.statut === st).length, cur: cur ? 'true' : 'false',
+        style: 'background:' + (cur ? 'rgba(217,188,133,.12)' : 'none') + ';border:1px solid ' + (cur ? '#D9BC85' : 'rgba(250,247,244,.18)') + ';color:' + (cur ? '#D9BC85' : 'rgba(250,247,244,.6)') + ';font-size:9px;letter-spacing:.2em;padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .12s,color .12s',
+        go: () => S({ resTab: st })
+      };
+    });
+    const resaFiltered = ds === 'vide' ? [] : s.resas.filter((r) => r.statut === s.resTab);
+    const resaRows = resaFiltered.map((r) => ({
+      ...r, telHref: 'tel:' + r.tel.replace(/[^+\d]/g, ''),
+      waHref: 'https://wa.me/' + r.tel.replace(/[^+\d]/g, '').replace(/^0/, '213')
+    }));
+    const booked = [[3, 7, 'Réservé — Nabil A.'], [18, 22, 'Réservé — Famille Rahmoun']];
+    const calDays = [];
+    for (let i = 0; i < 2; i++) calDays.push({ n: '', title: '', style: 'aspect-ratio:1;visibility:hidden' });
+    for (let d = 1; d <= 31; d++) {
+      const bk = booked.find(([a, b]) => d >= a && d <= b);
+      const conflict = d === 20 || d === 21;
+      let bg = 'none', bd = 'rgba(250,247,244,.1)', col = 'rgba(250,247,244,.7)', title = 'Libre';
+      if (bk) { bg = 'rgba(217,188,133,.35)'; bd = '#D9BC85'; col = '#FAF7F4'; title = bk[2]; }
+      if (conflict) { bg = 'oklch(0.42 0.13 25)'; bd = 'oklch(0.5 0.13 25)'; title = 'Conflit bloqué — demande Imène K. refusée (chevauchement)'; }
+      calDays.push({ n: String(d), title, style: 'aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:300;color:' + col + ';background:' + bg + ';border:1px solid ' + bd });
+    }
+
+    const avisList = s.avis.map((a) => ({
+      ...a, stars: '\u2605'.repeat(a.n) + '\u2606'.repeat(5 - a.n), starsLabel: a.n + ' étoiles sur 5',
+      approve: () => { S({ avis: s.avis.filter((x) => x.id !== a.id) }); toast('Avis approuvé — il est maintenant visible sur le site.'); },
+      reject: () => { S({ avis: s.avis.filter((x) => x.id !== a.id) }); toast('Avis rejeté — il ne sera pas publié.'); },
+      spam: () => { S({ avis: s.avis.filter((x) => x.id !== a.id) }); toast('Marqué comme spam.'); }
+    }));
+    const questionsList = s.questions.map((a) => ({
+      ...a, taId: 'qta-' + a.id,
+      publish: () => {
+        const ta = document.getElementById('qta-' + a.id);
+        if (!ta || !ta.value.trim()) return toast('Écrivez une réponse avant de publier.');
+        S({ questions: s.questions.filter((x) => x.id !== a.id) }); toast('Réponse publiée sous la question, sur la page du bien.');
+      },
+      reject: () => { S({ questions: s.questions.filter((x) => x.id !== a.id) }); toast('Question rejetée.'); },
+      spam: () => { S({ questions: s.questions.filter((x) => x.id !== a.id) }); toast('Marquée comme spam.'); }
+    }));
+
+    const visSets = {
+      jour: { label: 'AUJOURD\u2019HUI, PAR HEURE', uniques: 46, data: [2, 1, 0, 1, 3, 5, 8, 11, 9, 12, 14, 10, 8, 12, 15, 13, 17, 19, 16, 12, 9, 7, 5, 3], lab: (i) => i + ' h' },
+      semaine: { label: '7 DERNIERS JOURS', uniques: 118, data: [38, 52, 44, 61, 58, 74, 69], lab: (i) => ['Jeu', 'Ven', 'Sam', 'Dim', 'Lun', 'Mar', 'Mer'][i] },
+      mois: { label: '30 DERNIERS JOURS', uniques: 412, data: spark.filter((_, i) => i % 2 === 0), lab: (i) => (i * 2 + 1) + ' juil.' }
+    };
+    const vs = visSets[s.visMode];
+    const vmax = Math.max(...vs.data);
+    const visBars = vs.data.map((v, i) => ({
+      title: vs.lab(i) + ' — ' + v + ' visites',
+      style: 'flex:1;height:' + Math.max(3, Math.round(v / vmax * 100)) + '%;background:' + (v === vmax ? '#D9BC85' : 'rgba(217,188,133,.35)') + ';transition:height .12s'
+    }));
+    const visModes = [['jour', 'JOUR'], ['semaine', 'SEMAINE'], ['mois', 'MOIS']].map(([id, label]) => ({
+      label, cur: s.visMode === id ? 'true' : 'false',
+      style: 'background:' + (s.visMode === id ? '#D9BC85' : 'none') + ';color:' + (s.visMode === id ? '#131007' : 'rgba(250,247,244,.65)') + ';border:none;font-size:9px;letter-spacing:.2em;padding:10px 18px;cursor:pointer;transition:background .12s,color .12s',
+      go: () => S({ visMode: id })
+    }));
+    const refs = [['Instagram', 46], ['TikTok', 27], ['Direct', 15], ['Google', 12]].map(([name, pct]) => ({
+      name, pct, barStyle: 'height:100%;width:' + pct + '%;background:#D9BC85'
+    }));
+
+    const queueDefs = [
+      ['3 nouvelles réservations à contacter', 'resa'],
+      ['2 avis en attente de modération', 'avis'],
+      ['1 question sans réponse', 'questions'],
+      ['1 reel avec lien cassé', 'videos'],
+      ['Jeton Instagram : expire dans 9 jours', 'reglages']
+    ];
+    const delOk = s.delText.trim() === ed.titre;
+
+    return {
+      navItems, tabItems, noop: () => toast('Déconnexion — à brancher sur votre authentification.'),
+      vOverview: s.view === 'overview', vBiens: s.view === 'biens', vVideos: s.view === 'videos',
+      vResa: s.view === 'resa', vAvis: s.view === 'avis', vQuestions: s.view === 'questions',
+      vVisiteurs: s.view === 'visiteurs', vReglages: s.view === 'reglages',
+      periods: ['7j', '30j', '90j'].map((p) => ({
+        label: p.toUpperCase(), cur: s.period === p ? 'true' : 'false',
+        style: 'background:' + (s.period === p ? '#D9BC85' : 'none') + ';color:' + (s.period === p ? '#131007' : 'rgba(250,247,244,.65)') + ';border:none;font-size:9px;letter-spacing:.2em;padding:10px 18px;cursor:pointer;transition:background .12s,color .12s',
+        go: () => { S({ period: p }); setTimeout(() => this.animateKpis(), 0); }
+      })),
+      kpis, sparkPts: pts, sparkArea: '0,70 ' + pts + ' 560,70', sparkTotal: spark.reduce((a, b) => a + b, 0) * 1,
+      sparkFrom: '30 juin', sparkTo: '29 juil.',
+      queue: queueDefs.map(([label, v]) => ({ label, go: () => S({ view: v }) })),
+      topBiens,
+      q: s.q, setQ: (e) => S({ q: e.target.value }),
+      fStatut: s.fStatut, setFStatut: (e) => S({ fStatut: e.target.value }),
+      fType: s.fType, setFType: (e) => S({ fType: e.target.value }),
+      fTrans: s.fTrans, setFTrans: (e) => S({ fTrans: e.target.value }),
+      fQuartier: s.fQuartier, setFQuartier: (e) => S({ fQuartier: e.target.value }),
+      biensLoading: ds === 'chargement', biensError: ds === 'erreur',
+      biensEmpty: ds === 'vide' || (ds === 'normal' && biensRows.length === 0),
+      biensReady: ds === 'normal' && biensRows.length > 0,
+      biensRows, biensCount: biensRows.length, skels: [1, 2, 3, 4, 5, 6],
+      retry: () => toast('Nouvelle tentative… (état de démonstration — changez « État démo » dans les tweaks)'),
+      newBien: () => { S({ editorId: 8, chipsSel: ['Cuisine équipée'], delText: '' }); toast('Brouillon ouvert — complétez la fiche puis publiez.'); },
+      editorOpen: s.editorId !== null, closeEditor: () => S({ editorId: null }),
+      ed, chips, photos, photoCount: s.photos.length,
+      uploading: s.uploading, uploadPct: s.uploadPct,
+      uploadBarStyle: 'height:100%;width:' + s.uploadPct + '%;background:#D9BC85;transition:width .12s',
+      startUpload: () => {
+        if (s.uploading) return;
+        S({ uploading: true, uploadPct: 0 });
+        clearInterval(this._up);
+        this._up = setInterval(() => {
+          const p = this.state.uploadPct + 9;
+          if (p >= 100) { clearInterval(this._up); this.setState({ uploading: false, uploadPct: 0 }); this.showToast('3 photos converties en WebP et ajoutées.'); }
+          else this.setState({ uploadPct: p });
+        }, 140);
+      },
+      saveDraft: () => toast('Brouillon enregistré — rien n\u2019a chang\u00e9 sur le site.'),
+      previewPub: () => toast('Aperçu public ouvert dans un nouvel onglet.'),
+      publish: () => { S({ biens: s.biens.map((x) => x.id === s.editorId ? { ...x, statut: 'Publié' } : x), editorId: null }); toast('Publié — le bien est en ligne.'); },
+      openDel: () => S({ delOpen: true, delText: '' }), closeDel: () => S({ delOpen: false }),
+      delOpen: s.delOpen, delText: s.delText, setDelText: (e) => S({ delText: e.target.value }),
+      delDisabled: !delOk,
+      delBtnStyle: 'border:none;font-size:10px;letter-spacing:.22em;font-weight:500;padding:11px 22px;border-radius:999px;transition:opacity .12s;background:' + (delOk ? 'oklch(0.45 0.13 25)' : 'rgba(250,247,244,.1)') + ';color:' + (delOk ? '#FAF7F4' : 'rgba(250,247,244,.35)') + ';cursor:' + (delOk ? 'pointer' : 'not-allowed'),
+      confirmDel: () => {
+        if (!delOk) return;
+        S({ biens: s.biens.filter((x) => x.id !== s.editorId), delOpen: false, editorId: null, delText: '' });
+        toast('Bien supprimé définitivement.');
+      },
+      vidUrl: s.vidUrl, setVidUrl: (e) => S({ vidUrl: e.target.value, vidState: 'idle' }),
+      fetchVid: () => {
+        if (!/tiktok|instagram/.test(s.vidUrl)) return toast('Collez un lien TikTok ou Instagram valide.');
+        S({ vidState: 'loading' });
+        setTimeout(() => this.setState({ vidState: 'preview' }), 700);
+      },
+      vidLoading, vidPreview: s.vidState === 'preview', vp,
+      confirmVid: () => {
+        S({ reels: [{ id: Date.now(), titre: vp.titre, platform: vp.platform, plays: '0', bien: 'Sans bien lié', pub: false, broken: false, cover: vp.cover }, ...s.reels], vidState: 'idle', vidUrl: '' });
+        toast('Reel ajouté — activez « Publié » pour l\u2019afficher sur le site.');
+      },
+      cancelVid: () => S({ vidState: 'idle' }),
+      uploadMp4: () => toast('Sélecteur de fichier MP4 — à brancher côté serveur.'),
+      reels,
+      resTabs, resaRows,
+      resaLoading: ds === 'chargement', resaError: ds === 'erreur',
+      resaEmpty: (ds === 'vide' || resaRows.length === 0) && ds !== 'chargement' && ds !== 'erreur',
+      resaReady: ds === 'normal' && resaRows.length > 0,
+      calDays,
+      avisList, avisEmpty: avisList.length === 0,
+      questionsList, questionsEmpty: questionsList.length === 0,
+      visModes, visLabel: vs.label, visUniques: vs.uniques, visBars,
+      topPages: [['/biens/f4-haut-standing-kiffane', 214], ['/ (accueil)', 168], ['/biens', 143], ['/reels', 96], ['/contact', 71]].map(([path, n]) => ({ path, n })),
+      refs,
+      convs: [['Clics WhatsApp', 87], ['Clics Appeler', 41], ['Lectures de reels', 356], ['Formulaires envoyés', 23]].map(([label, n]) => ({ label, n })),
+      toastRenew: () => toast('Renouvellement du jeton Instagram lancé.'),
+      toastSave: () => toast('Réglages enregistrés.'),
+      toastOn: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

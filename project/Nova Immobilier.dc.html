@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Immobilier — La référence immobilière à Tlemcen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#131007;color:#FAF7F4;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#FAF7F4;text-decoration:none}
+a:hover{color:var(--nv-accent,#D9BC85)}
+::selection{background:var(--nv-accent,#D9BC85);color:#131007}
+[data-hscroll]{scrollbar-width:none}
+[data-hscroll]::-webkit-scrollbar{display:none}
+[data-mq="mobile"]{display:none!important}
+@media (max-width:760px){
+[data-mq="desktop"]{display:none!important}
+[data-mq="mobile"]{display:flex!important}
+[data-m-pad]{padding-bottom:120px!important}
+}
+@keyframes nvKen{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+@keyframes nvCurtain{to{transform:translateY(-101%)}}
+@keyframes nvLetter{to{transform:translateY(0)}}
+@keyframes nvFade{to{opacity:1}}
+@keyframes nvMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes nvBreathe{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#131007"></rect><text x="50" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#D9BC85">N</text><rect x="35" y="66" width="30" height="1" fill="#D9BC85"></rect></svg></template>
+
+<div data-grain style="position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:var(--nv-grain,0.055);mix-blend-mode:overlay"></div>
+
+<div data-curtain style="position:fixed;inset:0;z-index:200;background:#0D0A05;display:flex;align-items:center;justify-content:center;animation:nvCurtain 1s cubic-bezier(.76,0,.24,1) .9s forwards">
+  <img src="assets/logo-dark.png" alt="Nova Immobilier" style="width:190px;height:auto;opacity:0;animation:nvFade .5s ease .1s forwards"/>
+</div>
+
+<div data-progress style="position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:var(--nv-accent,#D9BC85);transform:scaleX(0);transform-origin:left"></div>
+
+<div data-cur-ring style="display:none;position:fixed;top:0;left:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#FAF7F4;mix-blend-mode:difference;z-index:150;pointer-events:none;transition:width .3s,height .3s,margin .3s"></div>
+<div data-cur-dot style="display:none;position:fixed;top:0;left:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--nv-accent,#D9BC85);z-index:151;pointer-events:none"></div>
+
+<nav data-nav style="position:fixed;top:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(20px,4vw,48px);border-bottom:1px solid transparent;transition:background .5s ease,padding .5s ease,border-color .5s ease;opacity:0;animation:nvFade .8s ease 1.6s forwards">
+  <a href="#hero" data-hover aria-label="Nova Immobilier — accueil"><img src="assets/logo-dark.png" alt="Nova Immobilier" style="height:42px;width:auto;display:block"/></a>
+  <div data-mq="desktop" style="display:flex;gap:32px;font-size:11px;letter-spacing:.24em;font-weight:400">
+    <a href="#manifeste" data-hover style="opacity:.75">MANIFESTE</a>
+    <a href="#services" data-hover style="opacity:.75">SERVICES</a>
+    <a href="#biens" data-hover style="opacity:.75">BIENS</a>
+    <a href="#reels" data-hover style="opacity:.75">EN VIDÉO</a>
+    <a href="A%20Propos.dc.html" data-hover style="opacity:.75">À PROPOS</a>
+    <a href="Contact.dc.html" data-hover style="opacity:.75">CONTACT</a>
+  </div>
+  <a href="https://wa.me/213542765060" target="_blank" rel="noopener" data-magnet data-hover style="display:inline-block;border:1px solid var(--nv-accent,#D9BC85);color:var(--nv-accent,#D9BC85);padding:10px 22px;font-size:11px;letter-spacing:.22em;border-radius:999px">WHATSAPP</a>
+</nav>
+
+<header id="hero" data-screen-label="Hero" style="position:relative;height:100vh;min-height:640px;overflow:hidden;background:#0D0A05">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&amp;fit=crop&amp;w=2200&amp;q=80" alt="Villa contemporaine au crépuscule" style="width:100%;height:100%;object-fit:cover;transform-origin:62% 42%;animation:nvKen 28s cubic-bezier(.2,.4,.4,1) forwards"/>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.62) 0%,rgba(13,10,5,.18) 42%,rgba(13,10,5,.82) 100%)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(13,10,5,.72) 100%)"></div>
+  <div style="position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(88px,15vh,180px)">
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(20px,3vh,36px);opacity:0;animation:nvFade 1s ease 1.5s forwards">
+      <span style="display:inline-block;width:52px;height:1px;background:var(--nv-accent,#D9BC85)"></span>
+      <span data-scramble style="font-size:11px;letter-spacing:.34em;color:var(--nv-accent,#D9BC85)">AGENCE IMMOBILIÈRE — TLEMCEN, ALGÉRIE</span>
+    </div>
+    <h1 style="margin:0">
+      <span aria-label="NOVA" style="display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(80px,16vw,224px);line-height:.88;letter-spacing:.015em">
+        <span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter 1.1s cubic-bezier(.22,1,.36,1) 1.15s forwards">N</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter 1.1s cubic-bezier(.22,1,.36,1) 1.21s forwards">O</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter 1.1s cubic-bezier(.22,1,.36,1) 1.27s forwards">V</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter 1.1s cubic-bezier(.22,1,.36,1) 1.33s forwards">A</span></span>
+      </span>
+      <span aria-label="IMMOBILIER" style="display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);margin-top:clamp(12px,2vh,22px)">
+        <span style="display:inline-block;width:clamp(40px,6vw,88px);height:1px;background:var(--nv-accent,#D9BC85);opacity:0;animation:nvFade .8s ease 1.9s forwards"></span>
+        <span style="font-size:clamp(13px,2.1vw,24px);letter-spacing:.52em;font-weight:300">
+          <span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.5s forwards">I</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.55s forwards">M</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.6s forwards">M</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.65s forwards">O</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.7s forwards">B</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.75s forwards">I</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.8s forwards">L</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.85s forwards">I</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.9s forwards">E</span></span><span style="display:inline-block;overflow:hidden;vertical-align:bottom"><span style="display:inline-block;transform:translateY(115%);animation:nvLetter .9s cubic-bezier(.22,1,.36,1) 1.95s forwards">R</span></span>
+        </span>
+      </span>
+    </h1>
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(28px,4.5vh,52px);opacity:0;animation:nvFade 1s ease 2.15s forwards">
+      <p style="margin:0;max-width:460px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,2.4vw,26px);font-weight:400;color:rgba(250,247,244,.85);line-height:1.4">La référence immobilière à Tlemcen — <span style="color:var(--nv-accent,#D9BC85)">investissez en toute confiance</span>, ici et depuis l&rsquo;étranger.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;width:100%;max-width:520px">
+        <a href="#biens" data-magnet data-hover style="flex:1 1 200px;text-align:center;white-space:nowrap;display:inline-block;background:var(--nv-accent,#D9BC85);color:#131007;padding:15px 28px;font-size:11px;letter-spacing:.22em;border-radius:999px;font-weight:500">VOIR NOS BIENS</a>
+        <a href="#estimation" data-magnet data-hover style="flex:1 1 200px;text-align:center;white-space:nowrap;display:inline-block;border:1px solid rgba(250,247,244,.35);padding:15px 28px;font-size:11px;letter-spacing:.22em;border-radius:999px">ESTIMATION GRATUITE</a>
+      </div>
+    </div>
+  </div>
+  <div data-mq="desktop" style="position:absolute;left:clamp(20px,5vw,72px);bottom:64px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:nvFade 1s ease 2.5s forwards">
+    <span style="font-size:10px;letter-spacing:.3em;color:rgba(250,247,244,.6);writing-mode:vertical-rl">DÉFILER</span>
+    <span style="display:block;width:1px;height:40px;background:var(--nv-accent,#D9BC85);transform-origin:top;animation:nvBreathe 2.4s ease-in-out infinite"></span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(250,247,244,.14);background:rgba(13,10,5,.55);backdrop-filter:blur(6px);overflow:hidden;padding:14px 0;opacity:0;animation:nvFade 1s ease 2.3s forwards">
+    <div style="display:flex;width:max-content">
+      <span data-marquee style="white-space:nowrap;font-size:11px;letter-spacing:.28em;color:rgba(250,247,244,.72);animation:nvMarquee 36s linear infinite;padding-right:0">130+ BIENS ACTIFS&nbsp;&nbsp;·&nbsp;&nbsp;22,5K ABONNÉS INSTAGRAM&nbsp;&nbsp;·&nbsp;&nbsp;32,8K ABONNÉS TIKTOK&nbsp;&nbsp;·&nbsp;&nbsp;294K LIKES&nbsp;&nbsp;·&nbsp;&nbsp;KIFFANE — TLEMCEN&nbsp;&nbsp;·&nbsp;&nbsp;DISPONIBLE H24&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      <span data-marquee style="white-space:nowrap;font-size:11px;letter-spacing:.28em;color:rgba(250,247,244,.72);animation:nvMarquee 36s linear infinite">130+ BIENS ACTIFS&nbsp;&nbsp;·&nbsp;&nbsp;22,5K ABONNÉS INSTAGRAM&nbsp;&nbsp;·&nbsp;&nbsp;32,8K ABONNÉS TIKTOK&nbsp;&nbsp;·&nbsp;&nbsp;294K LIKES&nbsp;&nbsp;·&nbsp;&nbsp;KIFFANE — TLEMCEN&nbsp;&nbsp;·&nbsp;&nbsp;DISPONIBLE H24&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    </div>
+  </div>
+</header>
+
+<section id="manifeste" data-screen-label="Manifeste" style="padding:clamp(110px,16vw,220px) clamp(20px,5vw,72px) clamp(90px,12vw,160px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <div data-rv style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(36px,5vw,64px)">
+      <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">01</span>
+      <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+      <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">MANIFESTE</span>
+    </div>
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,5.4vw,78px);line-height:1.12;max-width:1080px">
+      <span data-rv style="display:block">Une agence indépendante, née à Tlemcen,</span>
+      <span data-rv="90" style="display:block">pour ceux qui achètent, vendent et louent —</span>
+      <span data-rv="180" style="display:block;color:rgba(250,247,244,.55)">ici, et <em style="color:var(--nv-accent,#D9BC85);font-weight:500">depuis l&rsquo;étranger.</em></span>
+    </h2>
+    <div style="display:flex;justify-content:flex-end;margin-top:clamp(48px,7vw,96px)">
+      <div data-rv="120" style="max-width:520px;border-left:1px solid rgba(250,247,244,.18);padding-left:clamp(24px,3vw,40px)">
+        <p style="margin:0 0 18px;font-size:16px;font-weight:300;line-height:1.75;color:rgba(250,247,244,.78)">Nova Immobilier accompagne les acheteurs, vendeurs et locataires de la wilaya de Tlemcen — et la diaspora algérienne qui investit à distance. Achat, vente, location et estimation gratuite : un accompagnement complet, en Algérie et depuis l&rsquo;étranger.</p>
+        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--nv-accent,#D9BC85)">Chaque bien est ancré à un quartier nommé. Jamais une ville vague.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" data-screen-label="Services" style="padding:0 clamp(20px,5vw,72px) clamp(110px,14vw,190px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <div data-rv style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(36px,5vw,64px)">
+      <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">02</span>
+      <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+      <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">SERVICES</span>
+    </div>
+    <div data-rv>
+      <div style="border-top:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">01</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Vente</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Appartements F3, F4 et F5, duplex, villas et maisons R+2 — des biens haut standing, prêts à habiter, présentés en vidéo et ancrés à leur quartier.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Intérieur contemporain" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">02</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Location longue durée</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Des locations à l&rsquo;année dans les quartiers de Tlemcen, pour habiter ou pour un local professionnel — chaque annonce précise le quartier, la surface et l&rsquo;essentiel.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Salon lumineux" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">03</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Location vacances &amp; nuitée</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Courts séjours, Airbnb et location à la nuitée — des biens meublés, disponibles h24, pour vos passages à Tlemcen.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Chambre meublée" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">04</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Estimation gratuite</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Une évaluation gratuite et réaliste de votre bien — type, quartier, surface, état — pour vendre ou louer au juste prix.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Façade résidentielle" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">05</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Investissement diaspora</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Achetez à Tlemcen depuis l&rsquo;étranger : visites en vidéo, interlocuteur joignable sur WhatsApp et Viber, accompagnement à distance de bout en bout.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Villa avec piscine" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(250,247,244,.14);border-bottom:1px solid rgba(250,247,244,.14)">
+        <div data-acc data-hover role="button" tabindex="0" style="display:grid;grid-template-columns:clamp(40px,6vw,90px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,3.4vw,38px) 0;cursor:pointer">
+          <span style="font-size:12px;letter-spacing:.2em;color:var(--nv-accent,#D9BC85)">06</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.8vw,52px);transition:color .4s,transform .5s cubic-bezier(.22,1,.36,1)">Locaux commerciaux &amp; terrains</h3>
+          <span data-acc-ic style="font-size:22px;font-weight:300;color:rgba(250,247,244,.5);transition:transform .5s cubic-bezier(.22,1,.36,1)">+</span>
+        </div>
+        <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);padding:6px 0 clamp(28px,4vw,48px) clamp(40px,6vw,90px)">
+            <p style="margin:0;max-width:440px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Locaux commerciaux, showrooms, bureaux et terrains — pour implanter ou développer votre activité à Tlemcen.</p>
+            <div style="overflow:hidden;height:clamp(200px,26vw,300px)"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Local commercial" style="width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="biens" data-screen-label="Biens" style="padding:0 0 clamp(110px,14vw,190px);overflow:hidden">
+  <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
+    <div data-rv style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)">
+      <div>
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px">
+          <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">03</span>
+          <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+          <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">NOS BIENS</span>
+        </div>
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.1">Un catalogue vivant,<br/><span style="color:rgba(250,247,244,.55)">quartier par quartier.</span></h2>
+      </div>
+      <p style="margin:0;font-size:12px;letter-spacing:.24em;color:rgba(250,247,244,.5)">FAITES DÉFILER &nbsp;&mdash;&mdash;&rarr;</p>
+    </div>
+  </div>
+  <div data-hscroll style="display:flex;gap:clamp(16px,2.5vw,28px);overflow-x:auto;padding:0 clamp(20px,5vw,72px);cursor:grab">
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Villa" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Villa</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">HAUT STANDING</span>
+      </div>
+    </article>
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Duplex" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Duplex</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">BIEN RARE</span>
+      </div>
+    </article>
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Appartement F4" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Appartement F4</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">PRÊTE À HABITER</span>
+      </div>
+    </article>
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Location nuitée" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Location nuitée</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">DISPONIBLE H24</span>
+      </div>
+    </article>
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Terrain" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Terrain</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">TLEMCEN</span>
+      </div>
+    </article>
+    <article data-clip style="flex:0 0 auto;width:clamp(270px,56vw,480px)">
+      <div style="overflow:hidden;aspect-ratio:4/5"><img data-gimg src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Local commercial" style="width:112%;height:100%;object-fit:cover;will-change:transform"/></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 2px 0;border-bottom:1px solid rgba(250,247,244,.12);padding-bottom:16px">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Local commercial</h3>
+        <span style="font-size:10px;letter-spacing:.26em;color:var(--nv-accent,#D9BC85)">SHOWROOM &amp; BUREAUX</span>
+      </div>
+    </article>
+  </div>
+  <div data-rv style="max-width:1280px;margin:clamp(28px,4vw,44px) auto 0;padding:0 clamp(20px,5vw,72px)">
+    <p style="margin:0;font-size:13px;font-weight:300;color:rgba(250,247,244,.55)">Le catalogue complet — plus de 130 annonces actives — est disponible sur notre boutique Ouedkniss et présenté en vidéo sur Instagram et TikTok.</p>
+  </div>
+</section>
+
+<section id="reels" data-screen-label="Reels" style="padding:0 0 clamp(110px,14vw,190px);overflow:hidden">
+  <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
+    <div data-rv style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)">
+      <div>
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px">
+          <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">04</span>
+          <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+          <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">EN VIDÉO</span>
+        </div>
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.1">La visite commence<br/><span style="color:rgba(250,247,244,.55)">sur votre écran.</span></h2>
+      </div>
+      <p style="margin:0;max-width:380px;font-size:13px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.55)">Des visites verticales filmées chaque jour — appartements, villas, terrains et locaux — publiées sur TikTok et Instagram.</p>
+    </div>
+  </div>
+  <div data-hscroll style="display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;padding:0 clamp(20px,5vw,72px);cursor:grab">
+    <a data-clip data-hover href="https://www.tiktok.com/@nova_immobilierr_dz" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(190px,38vw,290px);position:relative;display:block;overflow:hidden;aspect-ratio:9/16">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Visite verticale — intérieur" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/>
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.35) 0%,transparent 35%,transparent 55%,rgba(13,10,5,.78) 100%)"></span>
+      <span style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.26em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:6px 10px;border-radius:999px">TIKTOK</span>
+      <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);display:flex;align-items:center;justify-content:center;background:rgba(13,10,5,.35);backdrop-filter:blur(4px)"><span style="display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--nv-accent,#D9BC85);margin-left:3px"></span></span>
+      <span style="position:absolute;left:16px;right:16px;bottom:16px;font-size:11px;letter-spacing:.18em;color:rgba(250,247,244,.85)">VISITE GUIDÉE — APPARTEMENT</span>
+    </a>
+    <a data-clip data-hover href="https://www.instagram.com/nova_immobilier_dz" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(190px,38vw,290px);position:relative;display:block;overflow:hidden;aspect-ratio:9/16;margin-top:clamp(20px,3vw,44px)">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Visite verticale — villa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/>
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.35) 0%,transparent 35%,transparent 55%,rgba(13,10,5,.78) 100%)"></span>
+      <span style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.26em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:6px 10px;border-radius:999px">INSTAGRAM</span>
+      <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);display:flex;align-items:center;justify-content:center;background:rgba(13,10,5,.35);backdrop-filter:blur(4px)"><span style="display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--nv-accent,#D9BC85);margin-left:3px"></span></span>
+      <span style="position:absolute;left:16px;right:16px;bottom:16px;font-size:11px;letter-spacing:.18em;color:rgba(250,247,244,.85)">VILLA — HAUT STANDING</span>
+    </a>
+    <a data-clip data-hover href="https://www.tiktok.com/@nova_immobilierr_dz" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(190px,38vw,290px);position:relative;display:block;overflow:hidden;aspect-ratio:9/16">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Visite verticale — location nuitée" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/>
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.35) 0%,transparent 35%,transparent 55%,rgba(13,10,5,.78) 100%)"></span>
+      <span style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.26em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:6px 10px;border-radius:999px">TIKTOK</span>
+      <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);display:flex;align-items:center;justify-content:center;background:rgba(13,10,5,.35);backdrop-filter:blur(4px)"><span style="display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--nv-accent,#D9BC85);margin-left:3px"></span></span>
+      <span style="position:absolute;left:16px;right:16px;bottom:16px;font-size:11px;letter-spacing:.18em;color:rgba(250,247,244,.85)">LOCATION NUITÉE — H24</span>
+    </a>
+    <a data-clip data-hover href="https://www.instagram.com/nova_immobilier_dz" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(190px,38vw,290px);position:relative;display:block;overflow:hidden;aspect-ratio:9/16;margin-top:clamp(20px,3vw,44px)">
+      <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Visite verticale — salon" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/>
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.35) 0%,transparent 35%,transparent 55%,rgba(13,10,5,.78) 100%)"></span>
+      <span style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.26em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:6px 10px;border-radius:999px">INSTAGRAM</span>
+      <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);display:flex;align-items:center;justify-content:center;background:rgba(13,10,5,.35);backdrop-filter:blur(4px)"><span style="display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--nv-accent,#D9BC85);margin-left:3px"></span></span>
+      <span style="position:absolute;left:16px;right:16px;bottom:16px;font-size:11px;letter-spacing:.18em;color:rgba(250,247,244,.85)">APPARTEMENT — PRÊTE À HABITER</span>
+    </a>
+    <a data-clip data-hover href="https://www.tiktok.com/@nova_immobilierr_dz" target="_blank" rel="noopener" style="flex:0 0 auto;width:clamp(190px,38vw,290px);position:relative;display:block;overflow:hidden;aspect-ratio:9/16">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Visite verticale — extérieur villa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease" style-hover="transform:scale(1.04)"/>
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,5,.35) 0%,transparent 35%,transparent 55%,rgba(13,10,5,.78) 100%)"></span>
+      <span style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.26em;color:#FAF7F4;border:1px solid rgba(250,247,244,.4);padding:6px 10px;border-radius:999px">TIKTOK</span>
+      <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);display:flex;align-items:center;justify-content:center;background:rgba(13,10,5,.35);backdrop-filter:blur(4px)"><span style="display:block;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--nv-accent,#D9BC85);margin-left:3px"></span></span>
+      <span style="position:absolute;left:16px;right:16px;bottom:16px;font-size:11px;letter-spacing:.18em;color:rgba(250,247,244,.85)">BIEN RARE — TLEMCEN</span>
+    </a>
+  </div>
+  <div data-rv style="max-width:1280px;margin:clamp(28px,4vw,44px) auto 0;padding:0 clamp(20px,5vw,72px)">
+    <p style="margin:0;font-size:13px;font-weight:300;color:rgba(250,247,244,.55)">Retrouvez toutes nos visites sur <a href="https://www.tiktok.com/@nova_immobilierr_dz" target="_blank" rel="noopener" data-hover style="color:var(--nv-accent,#D9BC85)">TikTok</a> et <a href="https://www.instagram.com/nova_immobilier_dz" target="_blank" rel="noopener" data-hover style="color:var(--nv-accent,#D9BC85)">Instagram</a> — 55K+ abonnés nous suivent déjà.</p>
+  </div>
+</section>
+
+<section id="chiffres" data-screen-label="Chiffres" style="background:#0D0A05;border-top:1px solid rgba(250,247,244,.12);border-bottom:1px solid rgba(250,247,244,.12);padding:clamp(70px,9vw,120px) clamp(20px,5vw,72px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(32px,5vw,56px)">
+    <div data-rv style="border-left:1px solid rgba(250,247,244,.16);padding-left:24px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,92px);line-height:1;color:var(--nv-accent,#D9BC85)"><span data-count="130">0</span>+</div>
+      <p style="margin:14px 0 0;font-size:11px;letter-spacing:.26em;color:rgba(250,247,244,.6)">BIENS ACTIFS AU CATALOGUE</p>
+    </div>
+    <div data-rv="80" style="border-left:1px solid rgba(250,247,244,.16);padding-left:24px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,92px);line-height:1;color:var(--nv-accent,#D9BC85)"><span data-count="22.5" data-decimals="1">0</span>K</div>
+      <p style="margin:14px 0 0;font-size:11px;letter-spacing:.26em;color:rgba(250,247,244,.6)">ABONNÉS INSTAGRAM</p>
+    </div>
+    <div data-rv="160" style="border-left:1px solid rgba(250,247,244,.16);padding-left:24px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,92px);line-height:1;color:var(--nv-accent,#D9BC85)"><span data-count="32.8" data-decimals="1">0</span>K</div>
+      <p style="margin:14px 0 0;font-size:11px;letter-spacing:.26em;color:rgba(250,247,244,.6)">ABONNÉS TIKTOK</p>
+    </div>
+    <div data-rv="240" style="border-left:1px solid rgba(250,247,244,.16);padding-left:24px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,92px);line-height:1;color:var(--nv-accent,#D9BC85)"><span data-count="294">0</span>K</div>
+      <p style="margin:14px 0 0;font-size:11px;letter-spacing:.26em;color:rgba(250,247,244,.6)">LIKES SUR TIKTOK</p>
+    </div>
+  </div>
+</section>
+
+<section id="processus" data-screen-label="Processus" style="padding:clamp(110px,14vw,190px) clamp(20px,5vw,72px)">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(40px,6vw,90px)">
+    <div>
+      <div data-rv style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(28px,4vw,48px)">
+        <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">05</span>
+        <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+        <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">PROCESSUS</span>
+      </div>
+      <h2 data-rv style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.12;position:sticky;top:120px">Trois étapes,<br/><span style="color:rgba(250,247,244,.55)">un seul interlocuteur.</span></h2>
+    </div>
+    <div style="position:relative;padding-left:clamp(32px,4vw,48px)">
+      <div style="position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(250,247,244,.12)"></div>
+      <div data-tline style="position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--nv-accent,#D9BC85);transform:scaleY(0);transform-origin:top"></div>
+      <div data-rv style="padding-bottom:clamp(40px,6vw,72px);position:relative">
+        <span style="position:absolute;left:calc(-1 * clamp(32px,4vw,48px) - 5px);top:6px;width:11px;height:11px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);background:#131007"></span>
+        <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">ÉTAPE 01</span>
+        <h3 style="margin:12px 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3vw,38px)">Estimation gratuite</h3>
+        <p style="margin:0;max-width:460px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Parlez-nous de votre bien ou de votre projet — type, quartier, surface, état. L&rsquo;évaluation est gratuite et réaliste.</p>
+      </div>
+      <div data-rv style="padding-bottom:clamp(40px,6vw,72px);position:relative">
+        <span style="position:absolute;left:calc(-1 * clamp(32px,4vw,48px) - 5px);top:6px;width:11px;height:11px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);background:#131007"></span>
+        <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">ÉTAPE 02</span>
+        <h3 style="margin:12px 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3vw,38px)">Visite — sur place ou en vidéo</h3>
+        <p style="margin:0;max-width:460px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">Visites à Tlemcen ou à distance, en vidéo verticale — le format que nous produisons chaque jour pour Instagram et TikTok.</p>
+      </div>
+      <div data-rv style="position:relative">
+        <span style="position:absolute;left:calc(-1 * clamp(32px,4vw,48px) - 5px);top:6px;width:11px;height:11px;border-radius:50%;border:1px solid var(--nv-accent,#D9BC85);background:#131007"></span>
+        <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">ÉTAPE 03</span>
+        <h3 style="margin:12px 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3vw,38px)">Accompagnement complet</h3>
+        <p style="margin:0;max-width:460px;font-size:15px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.72)">De la première visite à la signature — un interlocuteur joignable h24, sur deux lignes, WhatsApp et Viber.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engagements" data-screen-label="Engagements" style="padding:0 clamp(20px,5vw,72px) clamp(110px,14vw,190px)">
+  <div style="max-width:1280px;margin:0 auto">
+    <div data-rv style="display:flex;align-items:center;gap:18px;margin-bottom:clamp(36px,5vw,64px)">
+      <span style="font-size:11px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">06</span>
+      <span style="display:inline-block;width:40px;height:1px;background:rgba(250,247,244,.25)"></span>
+      <span data-scramble style="font-size:11px;letter-spacing:.3em;color:rgba(250,247,244,.6)">ENGAGEMENTS</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(250,247,244,.12);border:1px solid rgba(250,247,244,.12)">
+      <div data-rv style="background:#131007;padding:clamp(28px,4vw,48px)">
+        <h3 style="margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Confiance &amp; transparence</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">« Investissez à Tlemcen en toute confiance » n&rsquo;est pas un slogan : c&rsquo;est la promesse de la maison.</p>
+      </div>
+      <div data-rv="80" style="background:#131007;padding:clamp(28px,4vw,48px)">
+        <h3 style="margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Maîtrise locale</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">Chaque bien est ancré à un quartier nommé de Tlemcen — jamais une localisation vague.</p>
+      </div>
+      <div data-rv="160" style="background:#131007;padding:clamp(28px,4vw,48px)">
+        <h3 style="margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Toujours joignables</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">Deux lignes mobiles, WhatsApp et Viber — disponible h24, ici et à l&rsquo;étranger.</p>
+      </div>
+      <div data-rv="240" style="background:#131007;padding:clamp(28px,4vw,48px)">
+        <h3 style="margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px">Estimation réaliste</h3>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.65)">L&rsquo;estimation gratuite est l&rsquo;un de nos trois services phares — sans complaisance, au juste prix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estimation" data-screen-label="CTA" style="position:relative;overflow:hidden;border-top:1px solid rgba(250,247,244,.12)">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <img data-plx="0.12" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="" style="width:100%;height:120%;object-fit:cover;opacity:.28;will-change:transform"/>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,#131007 0%,rgba(19,16,7,.5) 50%,#131007 100%)"></div>
+  <div style="position:relative;max-width:1100px;margin:0 auto;padding:clamp(130px,18vw,240px) clamp(20px,5vw,72px);text-align:center">
+    <p data-rv style="margin:0 0 26px;font-size:11px;letter-spacing:.34em;color:var(--nv-accent,#D9BC85)">VENDRE, ACHETER, LOUER — OU SIMPLEMENT SAVOIR</p>
+    <h2 data-rv="80" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,7vw,96px);line-height:1.06">Investissez à Tlemcen<br/><em style="color:var(--nv-accent,#D9BC85)">en toute confiance.</em></h2>
+    <div data-rv="160" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px)">
+      <a href="https://wa.me/213542765060" target="_blank" rel="noopener" data-magnet data-hover style="flex:1 1 240px;max-width:340px;text-align:center;white-space:nowrap;display:inline-block;background:var(--nv-accent,#D9BC85);color:#131007;padding:17px 32px;font-size:11px;letter-spacing:.22em;border-radius:999px;font-weight:500">ÉCRIRE SUR WHATSAPP</a>
+      <a href="tel:+213542765060" data-magnet data-hover style="flex:1 1 240px;max-width:340px;text-align:center;white-space:nowrap;display:inline-block;border:1px solid rgba(250,247,244,.35);padding:17px 32px;font-size:11px;letter-spacing:.22em;border-radius:999px">APPELER — 0542 76 50 60</a>
+    </div>
+    <p data-rv="220" style="margin:26px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:rgba(250,247,244,.6)">Estimation gratuite — réponse rapide, en français ou en arabe.</p>
+  </div>
+</section>
+
+<footer id="contact" data-screen-label="Contact" data-m-pad style="border-top:1px solid rgba(250,247,244,.12);background:#0D0A05;padding:clamp(70px,9vw,110px) clamp(20px,5vw,72px) 40px">
+  <div style="max-width:1280px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(36px,5vw,64px)">
+      <div data-rv>
+        <img src="assets/logo-dark.png" alt="Nova Immobilier" style="width:170px;height:auto;display:block"/>
+        <p style="margin:14px 0 0;font-size:15px;color:rgba(250,247,244,.6)" lang="ar" dir="rtl">نوفا للعقارات</p>
+        <p style="margin:18px 0 0;font-size:13px;font-weight:300;line-height:1.8;color:rgba(250,247,244,.6)">La référence immobilière à Tlemcen. Agence indépendante — achat, vente, location, estimation gratuite.</p>
+      </div>
+      <div data-rv="80">
+        <p style="margin:0 0 18px;font-size:10px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">ADRESSE</p>
+        <p style="margin:0;font-size:14px;font-weight:300;line-height:1.9;color:rgba(250,247,244,.75)">Kiffane, Les Dahlias<br/>à côté du Café Arabica<br/>Tlemcen — Algérie</p>
+        <p style="margin:16px 0 0;font-size:13px;font-weight:300;color:rgba(250,247,244,.55)">Ouvert 9:00 — 18:00</p>
+      </div>
+      <div data-rv="160">
+        <p style="margin:0 0 18px;font-size:10px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">CONTACT</p>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;font-weight:300">
+          <a href="tel:+213542765060" data-hover style="color:rgba(250,247,244,.75)">0542 76 50 60 — WhatsApp</a>
+          <a href="tel:+213799341538" data-hover style="color:rgba(250,247,244,.75)">0799 34 15 38</a>
+          <a href="mailto:nova.immobilier00@gmail.com" data-hover style="color:rgba(250,247,244,.75)">nova.immobilier00@gmail.com</a>
+        </div>
+      </div>
+      <div data-rv="240">
+        <p style="margin:0 0 18px;font-size:10px;letter-spacing:.3em;color:var(--nv-accent,#D9BC85)">SUIVRE</p>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;font-weight:300">
+          <a href="https://www.instagram.com/nova_immobilier_dz" target="_blank" rel="noopener" data-hover style="color:rgba(250,247,244,.75)">Instagram — @nova_immobilier_dz</a>
+          <a href="https://www.tiktok.com/@nova_immobilierr_dz" target="_blank" rel="noopener" data-hover style="color:rgba(250,247,244,.75)">TikTok — @nova_immobilierr_dz</a>
+          <a href="https://www.ouedkniss.com/store/22907" target="_blank" rel="noopener" data-hover style="color:rgba(250,247,244,.75)">Boutique Ouedkniss — 130+ annonces</a>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(250,247,244,.1);margin-top:clamp(48px,7vw,72px);padding-top:24px">
+      <div style="display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.2em">
+        <a href="A%20Propos.dc.html" data-hover style="color:rgba(250,247,244,.55)">À PROPOS</a>
+        <a href="Contact.dc.html" data-hover style="color:rgba(250,247,244,.55)">CONTACT</a>
+      </div>
+      <p style="margin:0;font-size:11px;letter-spacing:.2em;color:rgba(250,247,244,.4)">© 2026 NOVA IMMOBILIER — TLEMCEN, ALGÉRIE</p>
+      <p style="margin:0;font-size:11px;letter-spacing:.2em;color:rgba(250,247,244,.4)">DISPONIBLE H24</p>
+    </div>
+  </div>
+</footer>
+
+<div data-mq="mobile" data-mbar style="position:fixed;left:0;right:0;bottom:0;z-index:115;display:flex;gap:1px;background:rgba(250,247,244,.14);border-top:1px solid rgba(250,247,244,.14);transform:translateY(102%);transition:transform .5s cubic-bezier(.22,1,.36,1);padding-bottom:env(safe-area-inset-bottom)">
+  <a href="tel:+213542765060" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;background:#0D0A05;color:#FAF7F4;font-size:11px;letter-spacing:.24em">APPELER</a>
+  <a href="https://wa.me/213542765060" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;background:var(--nv-accent,#D9BC85);color:#131007;font-weight:500;font-size:11px;letter-spacing:.24em">WHATSAPP</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;champagne&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;champagne&quot;,&quot;copper&quot;],&quot;section&quot;:&quot;Direction artistique&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Direction artistique&quot;},&quot;customCursor&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Interactions&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.cleanup = [];
+    const grainEl = document.querySelector('[data-grain]');
+    if (grainEl) grainEl.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='180' height='180' filter='url(#n)' opacity='0.6'/></svg>") + '")';
+    this.applyTweaks();
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const qa = (s) => Array.from(document.querySelectorAll(s));
+    const ease = 'cubic-bezier(.22,1,.36,1)';
+    const rm = this.rm;
+
+    // Curtain: remove after animation so it never blocks
+    const curtain = document.querySelector('[data-curtain]');
+    if (curtain) setTimeout(() => { curtain.style.display = 'none'; }, 2200);
+
+    // Scroll reveals
+    const rvEls = qa('[data-rv]');
+    if (!rm) {
+      rvEls.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(26px)';
+        el.style.transition = 'opacity .8s ' + ease + ', transform .8s ' + ease;
+        el.style.transitionDelay = (parseInt(el.dataset.rv || '0', 10)) + 'ms';
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.style.opacity = '1';
+            en.target.style.transform = 'none';
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      rvEls.forEach((el) => io.observe(el));
+      this.cleanup.push(() => io.disconnect());
+    }
+
+    // Clip-path unmask (gallery cards)
+    const clipEls = qa('[data-clip]');
+    if (!rm) {
+      clipEls.forEach((el, i) => {
+        el.style.clipPath = 'inset(0 100% 0 0)';
+        el.style.transition = 'clip-path 1.1s ' + ease + ' ' + (i % 3) * 90 + 'ms';
+      });
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.style.clipPath = 'inset(0 0 0 0)'; cio.unobserve(en.target); }
+        });
+      }, { threshold: 0.15 });
+      clipEls.forEach((el) => cio.observe(el));
+      this.cleanup.push(() => cio.disconnect());
+    }
+
+    // Text scramble
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const scrambleEls = qa('[data-scramble]');
+    if (!rm) {
+      const sio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          sio.unobserve(en.target);
+          const el = en.target, orig = el.textContent;
+          let frame = 0; const total = 18;
+          const tick = () => {
+            frame++;
+            const reveal = Math.floor((frame / total) * orig.length);
+            el.textContent = orig.split('').map((c, i) => {
+              if (i < reveal || c === ' ' || c === '\u2014') return c;
+              return chars[Math.floor(Math.random() * chars.length)];
+            }).join('');
+            if (frame < total) setTimeout(tick, 34); else el.textContent = orig;
+          };
+          tick();
+        });
+      }, { threshold: 0.4 });
+      scrambleEls.forEach((el) => sio.observe(el));
+      this.cleanup.push(() => sio.disconnect());
+    }
+
+    // Count-ups
+    const countEls = qa('[data-count]');
+    const nio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        nio.unobserve(en.target);
+        const el = en.target;
+        const target = parseFloat(el.dataset.count);
+        const dec = parseInt(el.dataset.decimals || '0', 10);
+        if (rm) { el.textContent = target.toFixed(dec).replace('.', ','); return; }
+        const t0 = performance.now(), dur = 1700;
+        const step = (t) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const v = target * (1 - Math.pow(1 - p, 3));
+          el.textContent = v.toFixed(dec).replace('.', ',');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach((el) => nio.observe(el));
+    this.cleanup.push(() => nio.disconnect());
+
+    // Accordion
+    const heads = qa('[data-acc]');
+    heads.forEach((head) => {
+      const body = head.parentElement.querySelector('[data-acc-body]');
+      const ic = head.querySelector('[data-acc-ic]');
+      const title = head.querySelector('h3');
+      const toggle = () => {
+        const open = body.style.maxHeight && body.style.maxHeight !== '0px';
+        heads.forEach((h) => {
+          const b = h.parentElement.querySelector('[data-acc-body]');
+          const i2 = h.querySelector('[data-acc-ic]');
+          const t2 = h.querySelector('h3');
+          b.style.maxHeight = '0px';
+          if (i2) i2.style.transform = 'rotate(0deg)';
+          if (t2) { t2.style.color = ''; t2.style.transform = 'none'; }
+        });
+        if (!open) {
+          body.style.maxHeight = body.scrollHeight + 'px';
+          if (ic) ic.style.transform = 'rotate(45deg)';
+          if (title) { title.style.color = 'var(--nv-accent,#D9BC85)'; title.style.transform = 'translateX(10px)'; }
+        }
+      };
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      if (!rm && title) {
+        head.addEventListener('mouseenter', () => { if (!body.style.maxHeight || body.style.maxHeight === '0px') title.style.transform = 'translateX(10px)'; });
+        head.addEventListener('mouseleave', () => { if (!body.style.maxHeight || body.style.maxHeight === '0px') title.style.transform = 'none'; });
+      }
+    });
+
+    // Scroll-driven: progress line, nav, timeline, parallax, gallery parallax
+    const progress = document.querySelector('[data-progress]');
+    const nav = document.querySelector('[data-nav]');
+    const tline = document.querySelector('[data-tline]');
+    const mbar = document.querySelector('[data-mbar]');
+    const plxEls = qa('[data-plx]');
+    const gimgs = qa('[data-gimg]');
+    const hscrolls = qa('[data-hscroll]');
+    let ticking = false;
+    const onFrame = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.transform = 'scaleX(' + (dh > 0 ? y / dh : 0) + ')';
+      if (nav) {
+        const sc = y > 50;
+        nav.style.background = sc ? 'rgba(13,10,5,.82)' : 'transparent';
+        nav.style.backdropFilter = sc ? 'blur(14px)' : 'none';
+        nav.style.padding = (sc ? '14px' : '26px') + ' clamp(20px,4vw,48px)';
+        nav.style.borderBottomColor = sc ? 'rgba(250,247,244,.1)' : 'transparent';
+      }
+      if (mbar) mbar.style.transform = y > 420 ? 'translateY(0)' : 'translateY(102%)';
+      if (tline && !rm) {
+        const wrap = tline.parentElement.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - wrap.top) / wrap.height));
+        tline.style.transform = 'scaleY(' + p + ')';
+      }
+      if (!rm) {
+        const vh = window.innerHeight;
+        plxEls.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const f = parseFloat(el.dataset.plx || '0.1');
+          const off = (r.top + r.height / 2 - vh / 2) * f;
+          el.style.transform = 'translateY(' + (-off) + 'px)';
+        });
+        const vw = window.innerWidth;
+        gimgs.forEach((img) => {
+          const r = img.getBoundingClientRect();
+          const c = (r.left + r.width / 2 - vw / 2) / vw;
+          img.style.transform = 'translateX(' + (c * -34) + 'px)';
+        });
+      }
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req, { passive: true });
+    hscrolls.forEach((h) => h.addEventListener('scroll', req, { passive: true }));
+    this.cleanup.push(() => { window.removeEventListener('scroll', req); window.removeEventListener('resize', req); });
+    req();
+
+    // Rails drag-to-scroll
+    hscrolls.forEach((h) => {
+      let down = false, sx = 0, sl = 0, moved = false;
+      h.addEventListener('pointerdown', (e) => { down = true; moved = false; sx = e.clientX; sl = h.scrollLeft; h.style.cursor = 'grabbing'; });
+      window.addEventListener('pointermove', (e) => { if (down) { if (Math.abs(e.clientX - sx) > 6) moved = true; h.scrollLeft = sl - (e.clientX - sx); } });
+      window.addEventListener('pointerup', () => { down = false; h.style.cursor = 'grab'; });
+      h.addEventListener('click', (e) => { if (moved) { e.preventDefault(); } }, true);
+    });
+
+    // Magnetic buttons
+    if (!rm) {
+      qa('[data-magnet]').forEach((el) => {
+        el.style.transition = 'transform .35s ' + ease;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          el.style.transform = 'translate(' + dx * 0.22 + 'px,' + dy * 0.3 + 'px)';
+        });
+        el.addEventListener('mouseleave', () => { el.style.transform = 'none'; });
+      });
+    }
+
+    // Custom cursor
+    this.setupCursor();
+  }
+
+  setupCursor() {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const dot = document.querySelector('[data-cur-dot]');
+    const ring = document.querySelector('[data-cur-ring]');
+    const on = (this.props.customCursor ?? true) && fine && !this.rm;
+    if (!dot || !ring) return;
+    if (!on) { dot.style.display = 'none'; ring.style.display = 'none'; document.documentElement.style.cursor = ''; return; }
+    if (this._cursorOn) return;
+    this._cursorOn = true;
+    dot.style.display = 'block'; ring.style.display = 'block';
+    document.documentElement.style.cursor = 'none';
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+    const grow = (g) => {
+      ring.style.width = g ? '64px' : '36px'; ring.style.height = g ? '64px' : '36px';
+      ring.style.margin = g ? '-32px 0 0 -32px' : '-18px 0 0 -18px';
+    };
+    document.addEventListener('mouseover', (e) => { if (e.target.closest('a,[data-hover],[data-acc]')) grow(true); });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('a,[data-hover],[data-acc]')) grow(false); });
+    const loop = () => {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      this._cursorRaf = requestAnimationFrame(loop);
+    };
+    loop();
+    this.cleanup.push(() => cancelAnimationFrame(this._cursorRaf));
+  }
+
+  applyTweaks() {
+    const root = document.documentElement;
+    const accents = { champagne: '#D9BC85', copper: '#C98B72' };
+    root.style.setProperty('--nv-accent', accents[this.props.accent] || accents.champagne);
+    root.style.setProperty('--nv-grain', (this.props.grain ?? true) ? '0.055' : '0');
+  }
+
+  componentDidUpdate() { this.applyTweaks(); this.setupCursor(); }
+  componentWillUnmount() { (this.cleanup || []).forEach((f) => f()); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
