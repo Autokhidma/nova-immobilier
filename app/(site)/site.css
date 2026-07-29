@@ -1,0 +1,29 @@
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+[data-hscroll] { scrollbar-width: none; }
+[data-hscroll]::-webkit-scrollbar { display: none; }
+
+[data-mq='mobile'] { display: none !important; }
+
+@media (max-width: 760px) {
+  [data-mq='desktop'] { display: none !important; }
+  [data-mq='mobile'] { display: flex !important; }
+  [data-m-pad] { padding-bottom: 120px !important; }
+}
+
+@keyframes nvKen { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-1.5%, -1%); } }
+@keyframes nvCurtain { to { transform: translateY(-101%); } }
+@keyframes nvLetter { to { transform: translateY(0); } }
+@keyframes nvFade { to { opacity: 1; } }
+@keyframes nvUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes nvMarquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes nvBreathe { 0%, 100% { transform: scaleY(.35); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01s !important;
+    animation-delay: 0s !important;
+    transition-duration: .01s !important;
+  }
+}

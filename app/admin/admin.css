@@ -1,0 +1,29 @@
+button, input, select, textarea { font-family: 'Jost', sans-serif; }
+:focus-visible { outline: 2px solid #d9bc85; outline-offset: 2px; border-radius: 2px; }
+select option { background: #0d0a05; color: #faf7f4; }
+
+@keyframes nvSk { 0%, 100% { opacity: .3; } 50% { opacity: .6; } }
+
+[data-tabbar] { display: none; }
+
+@media (max-width: 900px) {
+  [data-rail] { display: none !important; }
+  [data-main] { margin-left: 0 !important; padding-bottom: 84px !important; }
+  [data-tabbar] { display: flex !important; }
+  [data-thead] { display: none !important; }
+  [data-row] {
+    grid-template-columns: 64px 1fr !important;
+    grid-auto-rows: auto;
+    row-gap: 4px;
+    padding: 16px !important;
+  }
+  [data-cell] { grid-column: 2; }
+  [data-mhide] { display: none !important; }
+  [data-cols] { grid-template-columns: 1fr !important; }
+  [data-kpis] { grid-template-columns: 1fr 1fr !important; }
+  [data-rowact] a, [data-rowact] button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01s !important; transition-duration: .01s !important; }
+}

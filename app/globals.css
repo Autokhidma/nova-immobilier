@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  background: #131007;
+  color: #faf7f4;
+  font-family: 'Jost', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #faf7f4; text-decoration: none; }
+a:hover { color: var(--nv-accent, #d9bc85); }
+::selection { background: var(--nv-accent, #d9bc85); color: #131007; }
+:focus-visible { outline: 2px solid #d9bc85; outline-offset: 2px; }
